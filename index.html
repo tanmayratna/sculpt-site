@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#000000">
   <title>Sculpt: protein-first food and workout tracker</title>
-  <meta name="description" content="Sculpt is a free, protein-first food and workout tracker built for Indian food. Log rotis and katoris, hit your protein, and keep your logs on your phone.">
+  <meta name="description" content="Sculpt is a free, protein-first food and workout tracker built for Indian food. Log rotis and katoris, see what you can cook with what you have, and keep your logs on your phone.">
   <meta property="og:title" content="Introducing Sculpt">
   <meta property="og:description" content="Track calories the way you actually eat. Rotis, katoris and plates, not just grams.">
   <meta property="og:image" content="https://tanmayratna.github.io/sculpt-site/assets/icon.png">
@@ -21,6 +21,7 @@
       <a class="logo" href="./"><img src="assets/icon.png" alt="" width="26" height="26">Sculpt</a>
       <div class="links">
         <a href="#log">Logging</a>
+        <a href="#cook">Cook</a>
         <a href="#more">Features</a>
         <a href="#privacy">Privacy</a>
         <a class="btn" href="#download">Download</a>
@@ -42,7 +43,7 @@
         </div>
       </div>
       <div class="stage">
-        <div class="phone rv"><div class="screen"><img src="assets/screens/home.webp" alt="Sculpt's home screen: 33 g of 144 g protein, and 1,008 calories left" width="720" height="1600"></div></div>
+        <div class="phone rv"><div class="screen"><img src="assets/screens/home.webp" alt="Sculpt's home screen: 33 g of 144 g protein, 1,186 calories left, and a Cook tab" width="720" height="1600"></div></div>
         <img class="float" src="assets/art/phulka-wave.webp" alt="" width="344" height="346">
       </div>
     </section>
@@ -64,8 +65,8 @@
         </div>
         <div class="phone scroller rv d2" aria-label="Sculpt's home screen scrolling">
           <div class="screen">
-            <img class="long" src="assets/art/home-long.webp" alt="The home screen, with protein, calories, meals and workouts for the day" width="720" height="2610">
-            <img class="bar" src="assets/art/tabbar.webp" alt="" width="720" height="190">
+            <img class="long" src="assets/art/home-long.webp" alt="The home screen, with protein, calories, meals and workouts for the day" width="720" height="2696">
+            <img class="bar" src="assets/art/tabbar.webp" alt="" width="720" height="208">
           </div>
         </div>
       </div>
@@ -82,20 +83,20 @@
             <div class="chap" data-i="0">
               <p class="n">01 · Find it</p>
               <h3>Search like you talk.</h3>
-              <p>Dal, paneer, poha, rajma. 152 Indian foods built in.</p>
-              <div class="phone inline"><div class="screen"><img src="assets/screens/add-food.webp" alt="Searching for a food" width="720" height="1600" loading="lazy"></div></div>
+              <p>Dal, paneer, poha, rajma. Tap + and it goes on your plate.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/add-food.webp" alt="Searching for roti, with three foods already on the plate" width="720" height="1600" loading="lazy"></div></div>
             </div>
             <div class="chap" data-i="1">
               <p class="n">02 · Pick a portion</p>
               <h3>One katori. Two rotis.</h3>
-              <p>Household portions, not grams.</p>
-              <div class="phone inline"><div class="screen"><img src="assets/screens/portion.webp" alt="Choosing a household portion" width="720" height="1600" loading="lazy"></div></div>
+              <p>Katoris and rotis, not grams. Add it to your plate or log it now.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/portion.webp" alt="Choosing one and a half katoris of dal tadka" width="720" height="1600" loading="lazy"></div></div>
             </div>
             <div class="chap" data-i="2">
               <p class="n">03 · Build your plate</p>
               <h3>A whole thali in one go.</h3>
-              <p>Log everything on your plate together.</p>
-              <div class="phone inline"><div class="screen"><img src="assets/screens/plate.webp" alt="A plate with three foods ready to log" width="720" height="1600" loading="lazy"></div></div>
+              <p>Check every portion, then log the whole plate in one tap.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/plate.webp" alt="A dinner plate with dal, eggs and rotis ready to log" width="720" height="1600" loading="lazy"></div></div>
             </div>
             <div class="chap" data-i="3">
               <p class="n">04 · See your day</p>
@@ -116,16 +117,70 @@
       </div>
     </section>
 
+    <!-- 4b. Cook -->
+    <section class="story light cook" id="cook">
+      <div class="w">
+        <div class="head">
+          <p class="eyebrow rv">New · Cook</p>
+          <p class="big rv d1">What can I cook<br><span class="grad">right now?</span></p>
+          <p class="lede rv d2">Tell Sculpt what's in your kitchen. It shows dishes you can make tonight that fit what's left of your day.</p>
+        </div>
+        <div class="grid">
+          <div class="steps">
+            <div class="chap" data-i="0">
+              <p class="n">01 · Tell it what you have</p>
+              <h3>Pick, type or say it.</h3>
+              <p>Onion, tomato, paneer. Salt, oil and haldi are always counted.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/cook-picked.webp" alt="The Cook tab with onion, tomato, paneer and soya chunks picked" width="720" height="1600" loading="lazy"></div></div>
+            </div>
+            <div class="chap" data-i="1">
+              <p class="n">02 · See what fits</p>
+              <h3>Dishes you can cook now.</h3>
+              <p>The best fit for the calories and protein you have left comes first.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/cook-dishes.webp" alt="Three dishes you can cook now, with paneer bhurji as the best fit" width="720" height="1600" loading="lazy"></div></div>
+            </div>
+            <div class="chap" data-i="2">
+              <p class="n">03 · Nothing fits yet?</p>
+              <h3>One item away.</h3>
+              <p>See the closest dishes and the one thing each still needs.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/cook-nofit.webp" alt="No dish fits yet, with the closest dishes and the one item each needs" width="720" height="1600" loading="lazy"></div></div>
+            </div>
+            <div class="chap" data-i="3">
+              <p class="n">04 · Cook it</p>
+              <h3>Step by step, with timers.</h3>
+              <p>Each step shows what goes in and for how long.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/cook-steps.webp" alt="Step 2 of 5 for paneer bhurji, with a 4 minute timer" width="720" height="1600" loading="lazy"></div></div>
+            </div>
+            <div class="chap" data-i="4">
+              <p class="n">05 · Log it</p>
+              <h3>Log your portion.</h3>
+              <p>Two katoris go straight to dinner, so today's numbers stay right.</p>
+              <div class="phone inline"><div class="screen"><img src="assets/screens/cook-done.webp" alt="Logging 2 katoris of paneer bhurji to dinner" width="720" height="1600" loading="lazy"></div></div>
+            </div>
+          </div>
+          <div class="pin" aria-hidden="true">
+            <div class="phone"><div class="screen">
+              <img class="on" src="assets/screens/cook-picked.webp" alt="" width="720" height="1600" loading="lazy">
+              <img src="assets/screens/cook-dishes.webp" alt="" width="720" height="1600" loading="lazy">
+              <img src="assets/screens/cook-nofit.webp" alt="" width="720" height="1600" loading="lazy">
+              <img src="assets/screens/cook-steps.webp" alt="" width="720" height="1600" loading="lazy">
+              <img src="assets/screens/cook-done.webp" alt="" width="720" height="1600" loading="lazy">
+            </div></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- 5. Recipes and diets -->
     <section class="recipe mist">
       <div class="w grid">
         <div class="art rv">
-          <div class="phone"><div class="screen"><img src="assets/screens/recipe.webp" alt="A home recipe for paneer bhurji, with 22 g protein per serving" width="720" height="1600" loading="lazy"></div></div>
+          <div class="phone"><div class="screen"><img src="assets/screens/recipe.webp" alt="The paneer bhurji recipe page: 13 g protein per katori, and a servings stepper set to 2" width="720" height="1600" loading="lazy"></div></div>
           <img class="mascot" src="assets/art/phulka-hungry.webp" alt="" width="373" height="325" loading="lazy">
         </div>
         <div>
-          <p class="big rv">Made for <span class="grad">your kitchen.</span></p>
-          <p class="lede rv d1">Build your own dishes and see where the protein comes from.</p>
+          <p class="big rv">Recipes, <span class="grad">protein first.</span></p>
+          <p class="lede rv d1">Protein per katori up top, how much fits your day, and a servings stepper that changes every amount. You can still build your own dishes.</p>
           <div class="chips rv d2"><span>Vegetarian</span><span>Eggetarian</span><span>Non-vegetarian</span><span>Vegan</span><span>Jain</span></div>
         </div>
       </div>
@@ -147,6 +202,17 @@
             <h3>See it change.</h3>
             <p>Your trend and a weekly recap.</p>
             <div class="phone"><div class="screen"><img src="assets/screens/progress.webp" alt="The progress chart" width="720" height="1600" loading="lazy"></div></div>
+          </div>
+          <div class="tile t-wide rv">
+            <h3>Just say it.</h3>
+            <p>Tap the mic and say what you have. Set up for English (India).</p>
+            <div class="phone"><div class="screen"><img src="assets/screens/voice.webp" alt="Sculpt listening and picking out onion, tomato, paneer and soya chunks" width="720" height="1600" loading="lazy"></div></div>
+          </div>
+          <div class="tile t-wide t-dark rv d1">
+            <svg class="glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8v18H8zM11 18h2M4.5 8.5v7M19.5 8.5v7M1.5 10.5v3M22.5 10.5v3"/></svg>
+            <h3>Feel every log.</h3>
+            <p>Gentle taps when you log, pick and reach a goal, on iPhone and Android. Turn them off in Profile.</p>
+            <img class="mascot" src="assets/art/phulka-celebrate.webp" alt="" width="342" height="360" loading="lazy">
           </div>
           <div class="tile t-third t-green rv">
             <h3>Streaks that forgive.</h3>
@@ -197,7 +263,13 @@
         <figure><div class="phone"><div class="screen"><img src="assets/screens/portion.webp" alt="Portions" width="720" height="1600" loading="lazy"></div></div><figcaption>Portions</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/plate.webp" alt="Plate" width="720" height="1600" loading="lazy"></div></div><figcaption>Plate</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/diary.webp" alt="Diary" width="720" height="1600" loading="lazy"></div></div><figcaption>Diary</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/cook-picked.webp" alt="Cook" width="720" height="1600" loading="lazy"></div></div><figcaption>Cook</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/voice.webp" alt="Voice" width="720" height="1600" loading="lazy"></div></div><figcaption>Voice</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/cook-dishes.webp" alt="Dishes you can cook" width="720" height="1600" loading="lazy"></div></div><figcaption>Dishes</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/cook-nofit.webp" alt="Closest dishes" width="720" height="1600" loading="lazy"></div></div><figcaption>Closest dishes</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/recipe.webp" alt="Recipes" width="720" height="1600" loading="lazy"></div></div><figcaption>Recipes</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/cook-steps.webp" alt="Cooking step by step" width="720" height="1600" loading="lazy"></div></div><figcaption>Cooking</figcaption></figure>
+        <figure><div class="phone"><div class="screen"><img src="assets/screens/cook-done.webp" alt="Log your portion" width="720" height="1600" loading="lazy"></div></div><figcaption>Log it</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/workout.webp" alt="Workouts" width="720" height="1600" loading="lazy"></div></div><figcaption>Workouts</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/progress.webp" alt="Progress" width="720" height="1600" loading="lazy"></div></div><figcaption>Progress</figcaption></figure>
         <figure><div class="phone"><div class="screen"><img src="assets/screens/streaks.webp" alt="Streaks and badges" width="720" height="1600" loading="lazy"></div></div><figcaption>Streaks</figcaption></figure>
@@ -305,21 +377,23 @@
       }, { threshold: 0.6 }).observe(c);
     }
 
-    // Pinned phone story
-    var chaps = document.querySelectorAll(".chap");
-    var shots = document.querySelectorAll(".pin .screen img");
-    if ("IntersectionObserver" in window) {
-      var so = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (!e.isIntersecting) return;
-          var i = +e.target.dataset.i;
-          chaps.forEach(function (ch, j) { ch.classList.toggle("on", j === i); });
-          shots.forEach(function (im, j) { im.classList.toggle("on", j === i); });
-        });
-      }, { rootMargin: "-45% 0px -45% 0px" });
-      chaps.forEach(function (ch) { so.observe(ch); });
-    }
-    chaps[0].classList.add("on");
+    // Pinned phone stories
+    document.querySelectorAll(".story").forEach(function (story) {
+      var chaps = story.querySelectorAll(".chap");
+      var shots = story.querySelectorAll(".pin .screen img");
+      if ("IntersectionObserver" in window) {
+        var so = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (!e.isIntersecting) return;
+            var i = +e.target.dataset.i;
+            chaps.forEach(function (ch, j) { ch.classList.toggle("on", j === i); });
+            shots.forEach(function (im, j) { im.classList.toggle("on", j === i); });
+          });
+        }, { rootMargin: "-45% 0px -45% 0px" });
+        chaps.forEach(function (ch) { so.observe(ch); });
+      }
+      chaps[0].classList.add("on");
+    });
 
     // Endless strip of screens
     var track = document.getElementById("track");
