@@ -1,0 +1,69 @@
+@font-face { font-family: "Plus Jakarta Sans"; src: url("plus_jakarta_sans_regular.ttf") format("truetype"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Plus Jakarta Sans"; src: url("plus_jakarta_sans_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --text: #222222;
+  --muted: #5f6662;
+  --bg: #f7f7f7;
+  --card: #ffffff;
+  --primary: #108a5a;
+  --primary-soft: #edf7f2;
+  --line: #e6e8e7;
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
+  font-size: 17px;
+}
+
+a { color: var(--primary); }
+
+.wrap { max-width: 760px; margin: 0 auto; padding: 32px 20px 56px; }
+
+header.site { display: flex; align-items: center; gap: 12px; margin-bottom: 32px; }
+header.site img { width: 40px; height: 40px; border-radius: 10px; }
+header.site a { color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
+
+.hero { text-align: center; padding: 24px 0 8px; }
+.hero img { width: 128px; height: 128px; border-radius: 28px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.hero h1 { font-size: 40px; line-height: 1.15; margin: 20px 0 8px; }
+.hero p { color: var(--muted); font-size: 19px; margin: 0 auto; max-width: 560px; }
+
+.card {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 20px 24px;
+  margin: 20px 0;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.04);
+}
+.card h2 { margin-top: 0; }
+.soft { background: var(--primary-soft); }
+
+h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+h2 { font-size: 22px; line-height: 1.3; margin: 32px 0 8px; }
+h3 { font-size: 18px; margin: 20px 0 4px; }
+p, li { margin: 8px 0; }
+ul { padding-left: 22px; }
+.muted { color: var(--muted); }
+.date { color: var(--muted); margin: 0 0 24px; }
+
+.features { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; padding: 0; list-style: none; }
+.features li { background: var(--card); border-radius: 14px; padding: 16px 18px; margin: 0; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+.features strong { display: block; }
+
+footer.site { border-top: 1px solid var(--line); margin-top: 40px; padding-top: 20px; font-size: 15px; color: var(--muted); }
+footer.site a { margin-right: 16px; }
+
+@media (max-width: 480px) {
+  body { font-size: 16px; }
+  .hero h1 { font-size: 32px; }
+  h1 { font-size: 28px; }
+}
