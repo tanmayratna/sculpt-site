@@ -3,196 +3,212 @@
 <head>
   <meta charset="utf-8">
   <meta name="google-site-verification" content="jwCP_aNoLTlkldNkG7AWbZXqbpRdGx_B2QJ87aXRYJc">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Sculpt: protein-first food and workout tracker</title>
   <meta name="description" content="Sculpt is a free, protein-first food and workout tracker built for Indian food. Log rotis and katoris, hit your protein, and keep your logs on your phone.">
   <meta property="og:title" content="Sculpt: protein-first food and workout tracker">
   <meta property="og:description" content="Track calories the way you actually eat. Rotis, katoris and plates, not just grams.">
   <meta property="og:image" content="https://tanmayratna.github.io/sculpt-site/assets/icon.png">
   <link rel="icon" href="assets/favicon.png" type="image/png">
-  <link rel="stylesheet" href="assets/site.css">
+  <link rel="stylesheet" href="assets/home.css">
 </head>
 <body>
-  <main class="wrap wide">
-    <nav class="topbar">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-food" viewBox="0 0 24 24"><path d="M4 11h16a8 8 0 0 1-16 0zM9 8c0-1.2 1.2-1.6 1.2-3M13.5 8c0-1.2 1.2-1.6 1.2-3"/></symbol>
+    <symbol id="i-plate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5zM5 20.5A2.5 2.5 0 0 0 7.5 23H19v-5"/></symbol>
+    <symbol id="i-lift" viewBox="0 0 24 24"><path d="M3 10v4M6.5 7v10M17.5 7v10M21 10v4M6.5 12h11"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/></symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c.6 3.2 5 5.2 5 10a5 5 0 0 1-10 0c0-2.6 1.6-3.8 2-5.6 1 .9 1.6 1.9 2.4 2.2.3-2.2-.6-4.4.6-6.6z"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 15V3M8 7l4-4 4 4M5 12v8h14v-8"/></symbol>
+    <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 19h10a4.5 4.5 0 0 0 .6-8.96A6 6 0 0 0 6.1 10.6 4.2 4.2 0 0 0 7 19z"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M8 2.5h8a2 2 0 0 1 2 2v15a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2v-15a2 2 0 0 1 2-2zM11 18.5h2"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 8.3-7 10-4-1.7-7-5-7-10V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 0 1 12 0v5l2 2H4zM10 21h4"/></symbol>
+    <symbol id="i-scale" viewBox="0 0 24 24"><path d="M4 6h16v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM9 10a3 3 0 0 1 6 0M12 10l1.5-1.5"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14zM5 19l7-7"/></symbol>
+    <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4.2-2.6M19 13a10 10 0 0 0-2.4-1.7M2 9.5a15 15 0 0 1 4.3-2.8M22 9.5A15 15 0 0 0 11 5.1M12 20h.01"/></symbol>
+  </svg>
+
+  <header class="hdr">
+    <div class="wrap">
       <a class="brand" href="./"><img src="assets/icon.png" alt="" width="36" height="36">Sculpt</a>
-      <a class="small-btn" href="#download">Download</a>
-    </nav>
+      <nav class="pill" aria-label="Sections">
+        <a href="#offers">Features</a><span class="sep"></span>
+        <a href="#screens">Screens</a><span class="sep"></span>
+        <a href="#install">Install</a>
+        <a class="go" href="#download">Download <svg class="ic"><use href="#i-down"/></svg></a>
+      </nav>
+      <a class="hdr-link" href="privacy/">Privacy</a>
+    </div>
+  </header>
 
-    <section class="hero2">
-      <div class="hero-text">
-        <img class="app-icon" src="assets/icon.png" alt="The Sculpt app icon" width="96" height="96">
-        <h1>Track calories the way you actually eat</h1>
-        <p class="lead">Sculpt is a protein-first food and workout tracker built for Indian food. Log rotis, katoris and plates, not just grams, and get a daily target built for your body and goal.</p>
-        <div class="dl-buttons">
-          <a class="dl-btn" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk">
-            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 3a1 1 0 0 1 1 1v9.6l3.3-3.3a1 1 0 1 1 1.4 1.4l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.4l3.3 3.3V4a1 1 0 0 1 1-1zM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1z"/></svg>
-            <span><small>Download for</small>Android</span>
-          </a>
-          <span class="dl-btn soon" aria-disabled="true">
-            <span><small>iPhone</small>Coming soon</span>
-          </span>
+  <nav class="cats" aria-label="App areas">
+    <a href="#screens"><svg class="ic"><use href="#i-grid"/></svg>All</a>
+    <a href="#s-food"><svg class="ic"><use href="#i-food"/></svg>Food</a>
+    <a href="#s-plate"><svg class="ic"><use href="#i-plate"/></svg>Plates</a>
+    <a href="#s-recipe"><svg class="ic"><use href="#i-book"/></svg>Recipes</a>
+    <a href="#s-workout"><svg class="ic"><use href="#i-lift"/></svg>Workouts</a>
+    <a href="#s-progress"><svg class="ic"><use href="#i-chart"/></svg>Progress</a>
+    <a href="#s-streaks"><svg class="ic"><use href="#i-flame"/></svg>Streaks</a>
+    <a href="#s-share"><svg class="ic"><use href="#i-share"/></svg>Sharing</a>
+    <a href="#s-backup"><svg class="ic"><use href="#i-cloud"/></svg>Backup</a>
+  </nav>
+
+  <main class="wrap">
+    <div class="title">
+      <h1>Track calories the way you actually eat</h1>
+      <div class="meta"><span><b>Android</b></span><span>iPhone coming soon</span><span>Free, no ads</span><span>Made by Tanmay</span></div>
+    </div>
+
+    <div class="gallery">
+      <a class="tile t1" href="#s-home"><img src="assets/screens/home.webp" alt="Sculpt's Home screen showing 33 g of 144 g protein and 1,008 calories left" width="720" height="1600"></a>
+      <a class="tile t2" href="#s-food"><img src="assets/screens/add-food.webp" alt="Adding roti to a dinner plate" width="720" height="1600"></a>
+      <a class="tile t3" href="#s-streaks"><img src="assets/screens/streaks.webp" alt="Streaks and badges" width="720" height="1600"></a>
+      <a class="tile t4" href="#s-share"><img src="assets/screens/share.webp" alt="A share card for the week" width="720" height="1600"></a>
+      <a class="tile t5" href="#s-progress"><img src="assets/screens/progress.webp" alt="The Progress screen with a weight chart" width="720" height="1600"></a>
+      <a class="show-all" href="#screens"><svg class="ic"><use href="#i-grid"/></svg>Show all screens</a>
+    </div>
+
+    <div class="listing">
+      <div class="info">
+        <h2>A protein-first food and workout tracker for Indian food</h2>
+        <p class="sub">Rotis, katoris and plates, not just grams</p>
+        <hr>
+        <div class="maker">
+          <img src="assets/icon.png" alt="" width="48" height="48">
+          <div><b>Made by Tanmay</b><span class="muted">An independent app, free to use</span></div>
         </div>
-        <p class="fine">Free. No ads. Android 8.0 or newer.</p>
-      </div>
-      <div class="hero-phones" aria-hidden="true">
-        <img class="phone p-back" src="assets/screens/welcome.webp" alt="" width="720" height="1600">
-        <img class="phone p-front" src="assets/screens/home.webp" alt="" width="720" height="1600">
-      </div>
-    </section>
-
-    <ul class="pills">
-      <li>Built for Indian food</li>
-      <li>Protein first</li>
-      <li>Works offline</li>
-      <li>No Sculpt account</li>
-      <li>No ads or trackers</li>
-    </ul>
-
-    <section class="feature">
-      <div class="f-text">
-        <p class="eyebrow">Home</p>
-        <h2>Protein is your main goal</h2>
-        <p>Sculpt works out your daily calories and protein from your sex, age, height, weight, activity, goal and diet. Home shows how much protein you've had, how much is left, and roughly how much each of your next meals needs to get you there.</p>
-        <ul class="ticks">
-          <li>Lose, maintain or gain, at a pace you pick</li>
-          <li>Vegetarian, eggetarian, non-vegetarian, vegan or Jain</li>
-          <li>Calories left, with carbs and fat at a glance</li>
+        <hr>
+        <div class="hl">
+          <div><svg class="ic"><use href="#i-target"/></svg><div><b>Protein first</b><p>Your daily protein and calories, worked out from your body, goal and diet.</p></div></div>
+          <div><svg class="ic"><use href="#i-food"/></svg><div><b>Built for Indian food</b><p>150+ foods with values from IFCT 2017 (ICMR-NIN), in the portions you actually serve.</p></div></div>
+          <div><svg class="ic"><use href="#i-shield"/></svg><div><b>Your logs stay on your phone</b><p>No Sculpt account, no ads and no trackers. Back up to your own Google Drive if you like.</p></div></div>
+        </div>
+        <hr>
+        <p class="about">Sculpt works out your daily calories and protein from your sex, age, height, weight, activity, goal and diet, whether you want to lose, maintain or gain. Home shows how much protein you've had and roughly how much each of your next meals needs to get you there.</p>
+        <p class="about">Search Indian foods, pick a portion in katoris, rotis or grams, put a few foods on a plate and log the whole meal at once. Track workouts too, or turn them off if you only track food.</p>
+        <hr>
+        <h2 id="offers">What Sculpt offers</h2>
+        <ul class="offers">
+          <li><svg class="ic"><use href="#i-food"/></svg>Indian food values from IFCT 2017</li>
+          <li><svg class="ic"><use href="#i-plate"/></svg>Log a whole plate at once</li>
+          <li><svg class="ic"><use href="#i-book"/></svg>Your own recipes and packaged foods</li>
+          <li><svg class="ic"><use href="#i-lift"/></svg>Strength, cardio, yoga and sports</li>
+          <li><svg class="ic"><use href="#i-chart"/></svg>Weight chart and weekly recap</li>
+          <li><svg class="ic"><use href="#i-flame"/></svg>Streaks with a free rest day</li>
+          <li><svg class="ic"><use href="#i-share"/></svg>Share cards for your wins</li>
+          <li><svg class="ic"><use href="#i-cloud"/></svg>Google Drive backup</li>
+          <li><svg class="ic"><use href="#i-bell"/></svg>Optional meal and protein reminders</li>
+          <li><svg class="ic"><use href="#i-offline"/></svg>Works offline</li>
+          <li><svg class="ic"><use href="#i-leaf"/></svg>Vegetarian, eggetarian, non-veg, vegan, Jain</li>
+          <li><svg class="ic"><use href="#i-scale"/></svg>kg or lb, cm or feet and inches</li>
         </ul>
       </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/home.webp" alt="Sculpt's Home screen showing 33 g of 144 g protein and 1,008 calories left" width="720" height="1600" loading="lazy"></figure>
-    </section>
 
-    <section class="feature flip">
-      <div class="f-text">
-        <p class="eyebrow">Food logging</p>
-        <h2>Rotis, katoris and plates, not just grams</h2>
-        <p>Search 150+ built-in Indian foods, with values from IFCT 2017 (ICMR-NIN). Pick a portion in katoris, bowls, cups, rotis or pieces, or switch to grams. Put a few foods on a plate and log the whole meal at once, or log a single dish straight away.</p>
-        <ul class="ticks">
-          <li>Home-style and restaurant versions of dishes</li>
-          <li>See how a portion changes what's left today</li>
-          <li>Can't find a dish? Make it, or ask for it to be added</li>
-        </ul>
-      </div>
-      <figure class="f-shots two">
-        <img class="phone" src="assets/screens/add-food.webp" alt="Adding roti to a dinner plate, with 3 items, 535 kcal and 30 g protein on the plate" width="720" height="1600" loading="lazy">
-        <img class="phone" src="assets/screens/portion.webp" alt="The portion picker for dal tadka, in katoris" width="720" height="1600" loading="lazy">
-      </figure>
-    </section>
+      <aside class="book" id="download">
+        <p class="price">Free <span>on Android</span></p>
+        <div class="facts">
+          <div><small>Version</small><span>0.1.0</span></div>
+          <div><small>Needs</small><span>Android 8.0+</span></div>
+          <div><small>iPhone</small><span>Coming soon</span></div>
+        </div>
+        <a class="cta" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk"><svg class="ic"><use href="#i-down"/></svg>Download for Android</a>
+        <p class="note">No account needed. No ads.</p>
+        <div class="rows">
+          <div><span>How to install</span><a href="#install">3 steps</a></div>
+          <div><span>Privacy</span><a href="privacy/">Read the policy</a></div>
+        </div>
+      </aside>
+    </div>
 
-    <section class="feature">
-      <div class="f-text">
-        <p class="eyebrow">Food diary</p>
-        <h2>Every meal, with its protein</h2>
-        <p>Your diary splits the day into breakfast, lunch, snacks and dinner, with calories and protein for each food. Review a plate before you log it, change portions with a tap, or swipe a food away.</p>
-      </div>
-      <figure class="f-shots two">
-        <img class="phone" src="assets/screens/plate.webp" alt="A dinner plate with dal tadka, boiled egg and roti, ready to log" width="720" height="1600" loading="lazy">
-        <img class="phone" src="assets/screens/diary.webp" alt="The food diary for today with breakfast and lunch logged" width="720" height="1600" loading="lazy">
-      </figure>
-    </section>
+    <hr>
 
-    <section class="feature flip">
-      <div class="f-text">
-        <p class="eyebrow">Your own foods</p>
-        <h2>Your recipes, your way</h2>
-        <p>Make your own dish from ingredients in grams, or add a packaged food from its label. Sculpt works out protein per serving, carbs, fat, fibre and micronutrients, and shows where the protein comes from. You can also suggest your food for everyone.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/recipe.webp" alt="A homemade paneer bhurji recipe with 22 g protein per serving" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <section class="feature">
-      <div class="f-text">
-        <p class="eyebrow">Workouts</p>
-        <h2>Strength, cardio, yoga and sports</h2>
-        <p>Log sets, reps and weights in a live session, or add a walk, run, yoga class or cricket match. Burned calories are added back to your budget. See your history, repeat a past workout, and celebrate personal bests.</p>
-        <p class="muted">Only tracking food? Turn workouts off in settings and Sculpt hides them everywhere.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/workout.webp" alt="The Workout screen with strength, cardio, yoga and sports" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <section class="feature flip">
-      <div class="f-text">
-        <p class="eyebrow">Progress</p>
-        <h2>See where you're heading</h2>
-        <p>Log your weight and see it against your goal over a month, three months, six months or all time. A weekly recap sums up your protein, workouts and days on target.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/progress.webp" alt="The Progress screen with a weight chart from 74 kg to 72 kg and a goal of 68 kg" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <section class="feature">
-      <div class="f-text">
-        <p class="eyebrow">Streaks and badges</p>
-        <h2>Streaks that forgive a day off</h2>
-        <p>Build a protein streak and a logging streak. Each week has one free rest day, so a missed day doesn't reset you, and yesterday's logs still count until 3 AM. Earn 12 badges along the way. No badge ever rewards eating less or losing weight fast.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/streaks.webp" alt="Streaks and badges, with 3 of 12 badges earned" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <section class="feature flip">
-      <div class="f-text">
-        <p class="eyebrow">Share your wins</p>
-        <h2>Cards made for your story</h2>
-        <p>Share a streak, a badge, a best lift or your week to Instagram, WhatsApp or anywhere else. Cards are made on your phone and nothing is uploaded. Your weight stays hidden unless you turn it on.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/share.webp" alt="A share card for the week of 7 to 13 December, with options for what it shows" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <section class="feature">
-      <div class="f-text">
-        <p class="eyebrow">Backup</p>
-        <h2>Your data, in your own Google Drive</h2>
-        <p>Back up to a hidden Sculpt folder in your own Google Drive, automatically about once a day, on Wi-Fi only if you like. Or export a backup file and keep it wherever you want. The Android and iPhone apps use the same backup, so you can switch phones.</p>
-      </div>
-      <figure class="f-shots"><img class="phone" src="assets/screens/backup.webp" alt="The Backup and restore screen showing a Google Drive backup from today" width="720" height="1600" loading="lazy"></figure>
-    </section>
-
-    <h2 class="center">Also in Sculpt</h2>
-    <ul class="features">
-      <li><strong>Gentle reminders</strong>Lunch and dinner reminders only if you haven't logged yet, a protein nudge in the evening, and a Sunday recap. All optional.</li>
-      <li><strong>Works offline</strong>Everything you log stays on your phone and works without internet.</li>
-      <li><strong>Your units</strong>Weight in kg or lb, height in cm or feet and inches.</li>
-      <li><strong>Food list keeps growing</strong>New and corrected foods arrive in the app from time to time. Your logs are never sent anywhere.</li>
-    </ul>
-
-    <section class="card soft">
-      <h2>Why Sculpt asks to sign in with Google</h2>
-      <p>Signing in is optional. You can sign in with Google (Android) or connect Google Drive (iPhone) so Sculpt can back up your logs to your own Google Drive and restore them on a new phone.</p>
-      <p>Sculpt asks Google for:</p>
-      <ul>
-        <li><strong>Your email address and name</strong>, to show which Google account your backup goes to.</li>
-        <li><strong>Its own hidden app folder in your Google Drive</strong>, to save and read one Sculpt backup file. Sculpt cannot see or change any of your other Drive files.</li>
+    <section class="block" id="screens">
+      <h2>Explore the app</h2>
+      <p class="sub">Screens from the Android app, with sample data</p>
+      <ul class="cards">
+        <li class="card" id="s-home"><div class="pic t1"><img src="assets/screens/home.webp" alt="Home with protein and calories left" width="720" height="1600" loading="lazy"></div><h3>Protein is your main goal</h3><p>See protein eaten and left, and what each next meal needs.</p></li>
+        <li class="card" id="s-food"><div class="pic t2"><img src="assets/screens/add-food.webp" alt="Searching for roti to add to dinner" width="720" height="1600" loading="lazy"></div><h3>Search 150+ Indian foods</h3><p>Home-style and restaurant versions of dishes.</p></li>
+        <li class="card"><div class="pic t3"><img src="assets/screens/portion.webp" alt="The portion picker for dal tadka, in katoris" width="720" height="1600" loading="lazy"></div><h3>Katoris, rotis or grams</h3><p>Pick a portion the way you serve it, and see what's left today.</p></li>
+        <li class="card" id="s-plate"><div class="pic t4"><img src="assets/screens/plate.webp" alt="A dinner plate with three foods, ready to log" width="720" height="1600" loading="lazy"></div><h3>Log a whole plate at once</h3><p>Change portions, swipe a food away, and log the meal in one tap.</p></li>
+        <li class="card"><div class="pic t5"><img src="assets/screens/diary.webp" alt="The food diary for today" width="720" height="1600" loading="lazy"></div><h3>Every meal, with its protein</h3><p>Breakfast, lunch, snacks and dinner, food by food.</p></li>
+        <li class="card" id="s-recipe"><div class="pic t1"><img src="assets/screens/recipe.webp" alt="A homemade paneer bhurji recipe with 22 g protein per serving" width="720" height="1600" loading="lazy"></div><h3>Your recipes, your way</h3><p>Build a dish from ingredients in grams and see where the protein comes from.</p></li>
+        <li class="card" id="s-workout"><div class="pic t2"><img src="assets/screens/workout.webp" alt="The Workout screen" width="720" height="1600" loading="lazy"></div><h3>Strength, cardio, yoga and sports</h3><p>Sets, reps and weights, or a walk, run or match. Burned calories go back to your budget.</p></li>
+        <li class="card" id="s-progress"><div class="pic t3"><img src="assets/screens/progress.webp" alt="Weight from 74 kg to 72 kg against a goal of 68 kg" width="720" height="1600" loading="lazy"></div><h3>See where you're heading</h3><p>Weight against your goal over time, and a weekly recap.</p></li>
+        <li class="card" id="s-streaks"><div class="pic t4"><img src="assets/screens/streaks.webp" alt="Streaks and badges, with 3 of 12 badges earned" width="720" height="1600" loading="lazy"></div><h3>Streaks that forgive a day off</h3><p>One free rest day a week and 12 badges. No badge rewards eating less.</p></li>
+        <li class="card" id="s-share"><div class="pic t5"><img src="assets/screens/share.webp" alt="A share card for the week of 7 to 13 December" width="720" height="1600" loading="lazy"></div><h3>Cards for your story</h3><p>Share a streak, badge, best lift or your week. Your weight stays hidden unless you turn it on.</p></li>
+        <li class="card" id="s-backup"><div class="pic t1"><img src="assets/screens/backup.webp" alt="Backup and restore with Google Drive" width="720" height="1600" loading="lazy"></div><h3>Backup in your own Drive</h3><p>A hidden Sculpt folder in your Google Drive, or a backup file. Works across Android and iPhone.</p></li>
+        <li class="card"><div class="pic t2"><img src="assets/screens/welcome.webp" alt="Sculpt's welcome screen with Phulka, the mascot" width="720" height="1600" loading="lazy"></div><h3>Set up in a minute</h3><p>Answer a few questions about you and your goal, and get your targets.</p></li>
       </ul>
-      <p>Your backup goes straight from your phone to your Google Drive. It is never sent to us, and we never sell your data or use it for ads. The <a href="privacy/">privacy policy</a> has the details.</p>
     </section>
 
-    <section id="download" class="card">
-      <h2>Download Sculpt</h2>
-      <div class="dl-grid">
-        <div>
-          <h3>Android</h3>
-          <p><a class="dl-btn" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk"><span><small>Download</small>Sculpt.apk</span></a></p>
-          <ol class="steps">
-            <li>Open this page on your Android phone and tap <strong>Download</strong>.</li>
+    <hr>
+
+    <section class="drive">
+      <div>
+        <h2>Why Sculpt asks to sign in with Google</h2>
+        <p>Signing in is optional. You can sign in with Google (Android) or connect Google Drive (iPhone) so Sculpt can back up your logs to your own Google Drive and restore them on a new phone.</p>
+        <p>Your backup goes straight from your phone to your Google Drive. It is never sent to us, and we never sell your data or use it for ads. The <a href="privacy/">privacy policy</a> has the details.</p>
+      </div>
+      <div class="panel">
+        <h3>Sculpt asks Google for</h3>
+        <ul>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span><b>Your email address and name</b><span>To show which Google account your backup goes to.</span></span></li>
+          <li><svg class="ic"><use href="#i-cloud"/></svg><span><b>Its own hidden app folder in your Google Drive</b><span>To save and read one Sculpt backup file. Sculpt cannot see or change any of your other Drive files.</span></span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr>
+
+    <section>
+      <h2 style="font-size:22px;margin-bottom:24px">Things to know</h2>
+      <div class="know">
+        <div id="install">
+          <h3>Install on Android</h3>
+          <ol>
+            <li>Open this page on your Android phone and tap Download.</li>
             <li>Open the downloaded file. If your phone asks, allow your browser to install unknown apps.</li>
-            <li>Tap <strong>Install</strong>, then open Sculpt.</li>
+            <li>Tap Install, then open Sculpt.</li>
           </ol>
-          <p class="muted">Needs Android 8.0 or newer. To update, download the new file and install it over the old one. Your logs stay.</p>
+          <a class="cta" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk"><svg class="ic"><use href="#i-down"/></svg>Download Sculpt.apk</a>
+          <p class="muted">Needs Android 8.0 or newer. To update, install the new file over the old one. Your logs stay.</p>
+        </div>
+        <div>
+          <h3>Your privacy</h3>
+          <ul>
+            <li>Everything you log stays on your phone.</li>
+            <li>No Sculpt account, no ads and no trackers.</li>
+            <li>We never sell your data.</li>
+          </ul>
+          <p><a class="u" href="privacy/">Read the privacy policy</a></p>
         </div>
         <div>
           <h3>iPhone</h3>
-          <p>The iPhone app is coming soon.</p>
+          <p>The iPhone app is coming soon. It uses the same Google Drive backup, so you can move your logs between Android and iPhone.</p>
         </div>
       </div>
     </section>
-
-    <h2>Contact</h2>
-    <p>Sculpt is made by Tanmay. For questions or help, email <a href="mailto:tanmayratna@gmail.com">tanmayratna@gmail.com</a>.</p>
-
-    <footer class="site">
-      <a href="privacy/">Privacy policy</a>
-      <span>&copy; 2026 Sculpt</span>
-    </footer>
   </main>
+
+  <footer class="ft">
+    <div class="wrap">
+      <div class="ft-cols">
+        <div><h4>Sculpt</h4><p>A protein-first food and workout tracker, built for Indian food.</p></div>
+        <div><h4>Support</h4><p>Sculpt is made by Tanmay. For questions or help, email <a href="mailto:tanmayratna@gmail.com">tanmayratna@gmail.com</a>.</p></div>
+        <div><h4>Legal</h4><p><a href="privacy/">Privacy policy</a></p></div>
+      </div>
+      <div class="ft-bottom"><span>&copy; 2026 Sculpt</span><a href="privacy/">Privacy</a></div>
+    </div>
+  </footer>
+
+  <div class="mbar">
+    <div><b>Free</b><span>Android 8.0 or newer</span></div>
+    <a class="cta" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk"><svg class="ic"><use href="#i-down"/></svg>Download</a>
+  </div>
 </body>
 </html>
