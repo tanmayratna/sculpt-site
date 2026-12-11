@@ -7,7 +7,7 @@ Home page and privacy policy for the Sculpt app, served by GitHub Pages:
 
 The source copy lives in the private sculpt repo under `site/`. Keep both the same, and update the policy date when it changes.
 
-The home page is also the download page: features with app screens (`assets/screens/`, cut from renders of the app's own code with sample data). Keep the `google-site-verification` meta tag in `index.html`.
+The home page is a launch page with app screens (`assets/screens/`, cut from renders of the app's own code with sample data), art in `assets/art/` and styles in `assets/launch.css`. Keep the `google-site-verification` meta tag in `index.html`.
 
 ## Android download
 
