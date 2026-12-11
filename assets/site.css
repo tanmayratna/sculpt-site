@@ -67,3 +67,62 @@ footer.site a { margin-right: 16px; }
   .hero h1 { font-size: 32px; }
   h1 { font-size: 28px; }
 }
+
+/* Home page: download page layout */
+.wrap.wide { max-width: 1080px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--text); text-decoration: none; font-weight: 700; font-size: 20px; }
+.brand img { border-radius: 9px; }
+.small-btn { background: var(--text); color: #fff; text-decoration: none; font-weight: 700; font-size: 15px; padding: 8px 16px; border-radius: 10px; }
+
+.hero2 { display: grid; grid-template-columns: 1.1fr 1fr; gap: 32px; align-items: center; padding: 32px 0 16px; }
+.hero2 h1 { font-size: 46px; line-height: 1.1; margin: 20px 0 12px; letter-spacing: -0.5px; }
+.app-icon { border-radius: 22px; box-shadow: 0 8px 24px rgba(0,0,0,.12); }
+.lead { font-size: 19px; color: var(--muted); margin: 0 0 24px; }
+.fine { font-size: 14px; color: var(--muted); margin-top: 12px; }
+
+.dl-buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+.dl-btn { display: inline-flex; align-items: center; gap: 10px; background: var(--text); color: #fff; text-decoration: none; border-radius: 12px; padding: 10px 20px; font-weight: 700; font-size: 18px; line-height: 1.2; min-height: 56px; }
+.dl-btn small { display: block; font-weight: 400; font-size: 12px; opacity: .8; }
+.dl-btn:hover { background: #000; }
+.dl-btn.soon { background: var(--card); color: var(--muted); border: 1px solid var(--line); cursor: default; }
+
+.hero-phones { position: relative; height: 600px; }
+.phone { display: block; width: 100%; height: auto; border-radius: 28px; border: 8px solid #1d1d1d; background: #fff; box-shadow: 0 18px 40px rgba(0,0,0,.16); }
+.hero-phones .phone { position: absolute; width: 240px; }
+.hero-phones .p-back { left: 8%; top: 40px; transform: rotate(-6deg); opacity: .95; }
+.hero-phones .p-front { right: 8%; top: 0; }
+
+.pills { list-style: none; padding: 0; margin: 24px 0 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.pills li { margin: 0; background: var(--primary-soft); color: var(--primary); font-weight: 700; font-size: 14px; padding: 6px 14px; border-radius: 999px; }
+
+.feature { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 48px 0; border-bottom: 1px solid var(--line); }
+.feature.flip .f-text { order: 2; }
+.feature h2 { font-size: 30px; line-height: 1.2; margin: 4px 0 12px; }
+.eyebrow { color: var(--primary); font-weight: 700; font-size: 14px; text-transform: uppercase; letter-spacing: .6px; margin: 0; }
+.ticks { list-style: none; padding: 0; }
+.ticks li { padding-left: 28px; position: relative; }
+.ticks li::before { content: ""; position: absolute; left: 4px; top: 8px; width: 12px; height: 7px; border-left: 2.5px solid var(--primary); border-bottom: 2.5px solid var(--primary); transform: rotate(-45deg); }
+.f-shots { margin: 0; display: flex; justify-content: center; gap: 20px; }
+.f-shots .phone { max-width: 270px; }
+.f-shots.two .phone { max-width: 230px; }
+
+.center { text-align: center; margin-top: 48px; }
+.dl-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 32px; }
+.dl-grid h3 { margin-top: 4px; }
+.steps { padding-left: 22px; }
+#download { scroll-margin-top: 16px; }
+
+@media (max-width: 820px) {
+  .hero2, .feature, .dl-grid { grid-template-columns: 1fr; gap: 24px; }
+  .hero2 { text-align: center; }
+  .hero2 .dl-buttons { justify-content: center; }
+  .hero2 h1 { font-size: 34px; }
+  .hero-phones { height: 480px; max-width: 380px; margin: 0 auto; width: 100%; }
+  .hero-phones .phone { width: 190px; }
+  .feature.flip .f-text { order: 0; }
+  .feature { padding: 32px 0; }
+  .feature h2 { font-size: 25px; }
+  .f-shots .phone { max-width: 240px; }
+  .f-shots.two .phone { max-width: 46%; }
+}
