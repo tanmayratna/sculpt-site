@@ -1,0 +1,646 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sculpt · Case study · Tanmay Ratna</title>
+<meta name="description" content="How I designed Sculpt, a calorie and protein tracker for Indian food. Two features: logging a whole plate, and cooking from what's in your kitchen.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f6f1; --ink:#111; --slate:#8a8f98; --mute:#5d6168; --line:#e6e2d9;
+  --card:#fff; --green:#108a5a; --blue:#4a5fe0; --soft:#efece4;
+  --hand:'Caveat',cursive;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 32px}
+.narrow{max-width:760px;margin:0 auto;padding:0 32px}
+
+/* nav */
+nav{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;max-width:1160px;margin:0 auto;font-size:15px}
+nav a{text-decoration:none}
+nav .me{font-weight:600}
+nav .links a{margin-left:28px;color:var(--mute)}
+
+/* type */
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:18px}
+h1{font-size:clamp(64px,11vw,148px);line-height:.95;letter-spacing:-.045em;font-weight:800}
+h1 .dot{color:var(--green)}
+h2{font-size:clamp(34px,4.6vw,56px);line-height:1.05;letter-spacing:-.03em;font-weight:700}
+h2 span,h3 span{display:block;color:var(--slate)}
+h3{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.025em;font-weight:700}
+p.lead{font-size:20px;color:var(--mute);max-width:560px;margin-top:22px}
+.hand{font-family:var(--hand);font-size:27px;line-height:1.1;color:#3b3b3b}
+.u{background:linear-gradient(transparent 62%,#cfe9dc 62%)}
+section{padding:120px 0}
+.label-ill{font-size:12px;color:var(--slate);margin-top:10px;letter-spacing:.04em}
+
+/* hero */
+.hero{padding:60px 0 40px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.hero .sub{font-size:22px;line-height:1.4;color:var(--mute);margin-top:28px;max-width:520px}
+.hero .sub b{color:var(--ink);font-weight:600}
+.inside{display:inline-block;margin-top:34px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.stage{position:relative;height:560px}
+.stage .plate{position:absolute;left:50%;top:50%;width:400px;transform:translate(-50%,-50%) rotate(-4deg);border-radius:26px;background:#fff;box-shadow:0 40px 80px -30px rgba(40,30,10,.35),0 2px 6px rgba(0,0,0,.05);overflow:hidden}
+.stage .plate img{width:100%}
+.stage .bar{position:absolute;left:50%;top:79%;width:360px;transform:translate(-46%,0) rotate(-4deg);filter:drop-shadow(0 18px 24px rgba(16,138,90,.28))}
+.stage .obj{position:absolute;width:190px}
+.stage .o1{left:-10px;top:10px}
+.stage .o2{right:-20px;top:-10px;width:200px}
+.stage .o3{right:0;bottom:30px;width:170px}
+.stage .note{position:absolute;left:0;bottom:40px;transform:rotate(-6deg)}
+.stage .note svg{display:block;margin:6px 0 0 60px}
+.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);margin-top:70px;padding-top:28px}
+.meta div{font-size:15px}
+.meta small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:6px}
+.live{display:inline-flex;align-items:center;gap:8px}
+.live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #cfe9dc}
+
+/* glimpse */
+.glimpse{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
+.glimpse .g2{margin-top:120px}
+.gcard{background:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 60px -36px rgba(40,30,10,.35)}
+.gcard img+img{margin-top:14px}
+.cap{margin-top:16px;font-size:15px;color:var(--mute)}
+.cap b{color:var(--ink);font-weight:600;margin-right:6px}
+
+/* part divider */
+.part{padding:140px 0 40px;text-align:center}
+.part .num{font-family:var(--hand);font-size:34px;color:var(--green)}
+.part h2{margin-top:10px}
+.part p{color:var(--mute);max-width:560px;margin:20px auto 0;font-size:19px}
+
+/* problem */
+.split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:60px}
+.step{background:transparent;border-radius:22px;padding:18px 16px 22px;position:relative}
+.step img{width:120px;height:120px;object-fit:contain;margin:0 auto 14px;filter:grayscale(1) sepia(.25) contrast(.95) brightness(1.02)}
+.step .n{font-size:13px;color:var(--slate);font-weight:600}
+.step b{display:block;font-size:17px;margin:4px 0 4px;line-height:1.3}
+.step p{font-size:14.5px;color:var(--mute);line-height:1.45}
+.step.hl{background:#fff;box-shadow:0 20px 40px -26px rgba(40,30,10,.35)}
+.step.hl img{filter:none}
+.step .glyph{width:120px;height:120px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#bdb8ad}
+.punch{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-top:70px;line-height:1.25}
+
+/* vs */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.vs > div{border-radius:28px;padding:36px;min-height:420px;display:flex;flex-direction:column}
+.vs .them{background:var(--soft)}
+.vs .us{background:#fff;box-shadow:0 30px 60px -36px rgba(40,30,10,.3)}
+.vs h4{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);margin-bottom:10px}
+.vs .big{font-size:26px;font-weight:700;letter-spacing:-.02em;line-height:1.2}
+.vs ul{list-style:none;margin-top:18px;color:var(--mute);font-size:15.5px}
+.vs li{padding:7px 0;border-top:1px solid rgba(0,0,0,.06)}
+.vs .vis{margin-top:auto;padding-top:26px;display:flex;justify-content:center}
+.vs .vis img{max-width:300px}
+
+/* gaps */
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.gap{text-align:center}
+.gap .plate-bg{background:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #f3f0e9,0 18px 40px -28px rgba(40,30,10,.4)}
+.gap .plate-bg img{width:78%}
+.gap .n{font-family:var(--hand);font-size:28px;color:var(--green);margin-top:16px}
+.gap b{display:block;font-size:18px;line-height:1.3;margin-top:2px}
+
+/* direction */
+.direction{background:#fff;border-radius:32px;padding:56px;margin-top:56px}
+.tl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;position:relative}
+.tl:before{content:"";position:absolute;left:12px;right:12px;top:11px;border-top:2px dashed #cfcac0}
+.tl div{position:relative;padding-top:40px}
+.tl div:before{content:"";position:absolute;left:0;top:0;width:24px;height:24px;border-radius:50%;background:#fff;border:2px solid var(--ink)}
+.tl div:nth-child(1):before{background:var(--green);border-color:var(--green)}
+.tl b{display:block;font-size:18px}
+.tl p{font-size:15px;color:var(--mute);margin-top:4px}
+
+/* decisions */
+.dec{padding:110px 0 0;text-align:center}
+.dec .eyebrow{margin-bottom:14px}
+.dec .text{font-size:18px;color:var(--mute);max-width:560px;margin:20px auto 0}
+.dec .text b{color:var(--ink);font-weight:600}
+.comp{background:#fff;border-radius:26px;padding:22px;box-shadow:0 30px 60px -36px rgba(40,30,10,.35);margin:48px auto 0;max-width:520px}
+.comp img{margin:0 auto}
+.comp img+img{margin-top:18px}
+.comp.flat{background:transparent;box-shadow:none;padding:0}
+.callout{display:inline-block;margin-top:26px;font-weight:600;font-size:15px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 18px}
+.callout:before{content:"→ ";color:var(--green)}
+
+/* flanked */
+.flank{display:grid;grid-template-columns:180px minmax(0,520px) 180px;gap:28px;align-items:center;justify-content:center;margin-top:48px}
+.flank .side{display:flex;flex-direction:column;gap:22px}
+.flank .side figure{position:relative;text-align:center}
+.flank .side img{width:150px;margin:0 auto}
+.flank .side figcaption{font-family:var(--hand);font-size:23px;line-height:1.05;color:#3b3b3b}
+.flank .comp{margin:0}
+.ln{position:relative}
+.ln.r:after,.ln.l:after{content:"";position:absolute;top:50%;width:46px;border-top:2px dashed #bdb7aa}
+.ln.r:after{right:-40px}
+.ln.l:after{left:-40px}
+
+/* plate rows */
+.rows{display:grid;grid-template-rows:repeat(3,1fr);height:100%}
+.rows figure{display:flex;align-items:center;justify-content:flex-end;gap:6px}
+.rows img{width:120px!important}
+
+/* tests */
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.tcard{background:#fff;border-radius:26px;padding:30px;box-shadow:0 30px 60px -40px rgba(40,30,10,.35)}
+.tcard .n{font-size:13px;color:var(--slate);font-weight:600}
+.tcard .q{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:10px 0 14px;line-height:1.3}
+.tcard .chg{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700;margin-top:16px;border-top:1px solid var(--line);padding-top:16px}
+.tcard p{font-size:15.5px;color:var(--mute)}
+
+/* personas */
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.persona{background:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
+.persona .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--slate);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}
+.persona .av{width:96px;height:96px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.persona .av img{width:84px}
+.persona b{font-size:20px;display:block}
+.persona .who{color:var(--slate);font-size:14.5px;margin-bottom:10px}
+.persona p{font-size:15.5px;color:var(--mute)}
+.persona .want{margin-top:12px;font-family:var(--hand);font-size:24px;color:var(--ink);line-height:1.1}
+
+/* voice row */
+.voice{display:grid;grid-template-columns:repeat(4,96px) 40px minmax(0,460px);gap:14px;align-items:center;justify-content:center;margin-top:48px}
+.voice img.o{width:96px}
+.voice .arrow{font-size:30px;color:var(--slate);text-align:center}
+
+/* closing */
+.big-quiet{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.next3 div{border-top:2px solid var(--ink);padding-top:16px}
+.next3 .n{font-size:13px;color:var(--slate);font-weight:600}
+.next3 b{display:block;font-size:19px;margin:6px 0}
+.next3 p{font-size:15px;color:var(--mute)}
+.thanks{text-align:center;padding:160px 0 80px}
+.thanks img{width:150px;margin:0 auto 20px}
+footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;font-size:14px;color:var(--slate)}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
+
+@media (max-width:900px){
+  .hero-grid,.split,.glimpse,.vs,.personas{grid-template-columns:1fr}
+  .glimpse .g2{margin-top:0}
+  .stage{height:460px}
+  .stage .plate{width:300px}.stage .bar{width:280px}
+  .stage .obj{width:120px}.stage .o2{width:130px}.stage .o3{width:110px}
+  .meta{grid-template-columns:1fr 1fr}
+  .steps{grid-template-columns:1fr 1fr}
+  .gaps{grid-template-columns:1fr 1fr}
+  .tl,.cards3,.next3{grid-template-columns:1fr}
+  .tl:before{display:none}
+  .flank{grid-template-columns:1fr}
+  .flank .side{flex-direction:row;justify-content:center}
+  .flank .side img{width:90px}
+  .ln:after{display:none}
+  .rows{display:flex}
+  .voice{grid-template-columns:repeat(4,1fr)}
+  .voice .arrow,.voice .comp{grid-column:1/-1}
+  .direction{padding:32px}
+  section{padding:80px 0}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="me" href="https://tanmayratna.github.io/sculpt-site/">Tanmay Ratna</a>
+  <div class="links"><a href="#part1">Plate logging</a><a href="#part2">Cook</a></div>
+</nav>
+
+<!-- HERO -->
+<header class="hero wrap">
+  <div class="hero-grid">
+    <div class="rv">
+      <div class="eyebrow">Case study · Android &amp; iPhone</div>
+      <h1>Sculpt<span class="dot">.</span></h1>
+      <p class="sub">A calorie and protein tracker that counts in <b>katoris and rotis</b>.<br>I designed it and built it for the way North Indians actually eat.</p>
+      <a class="inside" href="#start">Inside the project ↓</a>
+    </div>
+    <div class="stage rv" aria-hidden="true">
+      <img class="obj o1" src="img/o_dal.webp" alt="">
+      <img class="obj o2" src="img/o_roti.webp" alt="">
+      <img class="obj o3" src="img/o_egg.webp" alt="">
+      <div class="plate"><img src="img/p_items.webp" alt=""></div>
+      <img class="bar" src="img/p_bar.webp" alt="">
+      <div class="note hand">tonight's dinner,<br>one plate
+        <svg width="70" height="40" viewBox="0 0 70 40" fill="none"><path d="M4 6 C 20 34, 44 36, 64 22" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round"/><path d="M56 16 L65 22 L55 27" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+  <div class="meta rv">
+    <div><small>My role</small>Everything. Research, UX, UI, motion and the build</div>
+    <div><small>The scope</small>Two features in this story: plate logging and Cook</div>
+    <div><small>The journey</small>Sketches, then 5 journeys and 30 screens in Figma, then the app</div>
+    <div><small>Today</small><span class="live">Live, v1.0 out</span></div>
+  </div>
+</header>
+
+<!-- GLIMPSE -->
+<section class="wrap" style="padding-top:80px">
+  <div class="glimpse">
+    <figure class="rv">
+      <div class="gcard"><img src="img/p_items.webp" alt="A plate with dal tadka, two boiled eggs and two rotis, each with a stepper"><img src="img/p_bar.webp" alt="3 items, 650 kcal, 32 g protein, Dinner"></div>
+      <figcaption class="cap"><b>01</b>Log a whole plate, not one item at a time</figcaption>
+    </figure>
+    <figure class="g2 rv">
+      <div class="gcard"><img src="img/c_besttext.webp" alt="Paneer bhurji, ready to cook, 2 katoris fits your 520 kcal"><img src="img/c_nutr.webp" alt="13 g protein per katori, 2 katoris fit what's left today"></div>
+      <figcaption class="cap"><b>02</b>Cook from what's in your kitchen, sized to your day</figcaption>
+    </figure>
+  </div>
+  <p class="hand rv" style="text-align:center;margin-top:50px">a glimpse now. the whole story below.</p>
+</section>
+
+<!-- WHERE IT STARTED -->
+<section class="wrap" id="start">
+  <div class="split">
+    <div class="rv">
+      <div class="eyebrow">Where it started</div>
+      <h2>I counted protein for a month.<span>Every app got my dinner wrong.</span></h2>
+      <p class="lead">My dinner is dal, two rotis and sometimes eggs. The apps I tried wanted grams I never weigh and listed dishes I never eat. So I started sketching my own tracker on 11 December.</p>
+    </div>
+    <figure class="rv">
+      <img src="img/il_mess.webp" alt="Illustration of a young man at a table with a steel thali, looking at his phone, puzzled">
+      <figcaption class="label-ill">Illustration</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- PERSONAS -->
+<section class="wrap" style="padding-top:0">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">Who I designed for</div>
+    <h2>Gym-goers who eat at home<span>or at the PG mess.</span></h2>
+  </div>
+  <div class="personas">
+    <div class="persona rv">
+      <div class="av"><img src="img/phulka-lifting.webp" alt=""></div>
+      <div>
+        <span class="tag">Persona</span>
+        <b>Aman Verma, 22</b>
+        <div class="who">Engineering student in Chandigarh · lives in a PG</div>
+        <p>Lifts five days a week. Eats what the mess serves for lunch and dinner. Aims for about 140 g protein a day and has no idea how close he gets.</p>
+        <div class="want">"just tell me if my dinner was enough"</div>
+      </div>
+    </div>
+    <div class="persona rv">
+      <div class="av"><img src="img/phulka-hungry.webp" alt=""></div>
+      <div>
+        <span class="tag">Persona</span>
+        <b>Rohit Sharma, 26</b>
+        <div class="who">Analyst in Gurugram · vegetarian · cooks for himself</div>
+        <p>Comes home at eight, opens the fridge, finds onions, tomatoes and paneer. Wants to hit his protein without a new recipe hunt every night.</p>
+        <div class="want">"what do I make with this?"</div>
+      </div>
+    </div>
+  </div>
+  <!--
+    WHAT I HEARD FROM GYM-GOERS
+    Put real survey answers here before you share the page. Only real quotes, with first names or initials.
+    Example layout:
+    <section class="wrap"><div class="eyebrow">What I heard from gym-goers</div> ... </section>
+  -->
+</section>
+
+<!-- ================= PART 1 ================= -->
+<div class="part wrap" id="part1">
+  <div class="num rv">Part 1</div>
+  <h2 class="rv">Plate logging.<span>Numbers you can trust.</span></h2>
+  <p class="rv">Logging a meal should take as long as eating it. And the numbers should come from somewhere real.</p>
+</div>
+
+<section class="wrap">
+  <div class="split">
+    <div class="rv">
+      <div class="eyebrow">The problem</div>
+      <h2>My dinner isn't a list.<span>It's a plate.</span></h2>
+      <p class="lead">A North Indian dinner is three or four things eaten together. Most trackers make you search each one, pick from forty lookalikes and type grams you guessed.</p>
+    </div>
+    <div class="rv" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <img src="img/o_dal.webp" alt="A katori of dal tadka"><img src="img/o_roti.webp" alt="A stack of rotis"><img src="img/o_egg.webp" alt="Boiled eggs"><img src="img/o_rice.webp" alt="A bowl of rice">
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">How it goes today</div>
+    <h2>Logging one dinner<span>in a typical tracker.</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><img src="img/o_dal.webp" alt=""><div class="n">01</div><b>Search "dal"</b><p>Forty results. Raw, cooked, restaurant. Which one is mine?</p></div>
+    <div class="step hl rv"><img src="img/o_dal.webp" alt=""><div class="n">02</div><b>Guess the grams</b><p>Nobody weighs a katori. So you type 200 and hope.</p></div>
+    <div class="step rv"><img src="img/o_roti.webp" alt=""><div class="n">03</div><b>Do it again for rotis</b><p>Is one roti 30 g or 40 g? Another guess.</p></div>
+    <div class="step rv"><img src="img/o_egg.webp" alt=""><div class="n">04</div><b>And again for eggs</b><p>Three searches for one dinner.</p></div>
+    <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Stop logging</b><p>By the end of the week it feels like homework.</p></div>
+  </div>
+  <p class="punch rv">People don't quit because of the counting.<br>They quit because of the <span class="u">guessing</span>.</p>
+</section>
+
+<section class="wrap" style="padding-top:20px">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">What's out there</div>
+    <h2>Other apps count in grams.<span>I count the way we serve.</span></h2>
+  </div>
+  <div class="vs">
+    <div class="them rv">
+      <h4>Most trackers</h4>
+      <div class="big">Built for a food label.</div>
+      <ul>
+        <li>Grams first, everything else an afterthought</li>
+        <li>Indian dishes added by users, with values all over the place</li>
+        <li>One item at a time</li>
+        <li>No idea where a number came from</li>
+      </ul>
+      <div class="vis"><img src="img/o_rice.webp" alt="" style="max-width:220px;filter:grayscale(.6)"></div>
+    </div>
+    <div class="us rv">
+      <h4>Sculpt</h4>
+      <div class="big">Built for a katori.</div>
+      <ul>
+        <li>Katori, bowl, roti and piece first. Grams one tap away</li>
+        <li>Home-style dishes with values from India's food tables</li>
+        <li>Build a plate, log it once</li>
+        <li>Every number shows its source</li>
+      </ul>
+      <div class="vis"><img src="img/p_source.webp" alt="Verified, IFCT 2017 (ICMR-NIN), home recipe" style="max-width:340px"></div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">Four gaps</div>
+    <h2>The questions I wanted<span>the app to answer.</span></h2>
+  </div>
+  <div class="gaps">
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_dal.webp" alt=""></div><div class="n">01</div><b>Which dal is the one I ate?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_roti.webp" alt=""></div><div class="n">02</div><b>How much is "two rotis"?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_egg.webp" alt=""></div><div class="n">03</div><b>Can I log the whole plate at once?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_rice.webp" alt=""></div><div class="n">04</div><b>Can I trust this number?</b></div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="direction rv">
+    <div class="eyebrow">Design direction</div>
+    <h3>Four rules I kept coming back to.</h3>
+    <div class="tl">
+      <div><b>Speak in katoris</b><p>Use the serving words people say at home.</p></div>
+      <div><b>Protein first</b><p>It's the number gym-goers check, so it leads every row.</p></div>
+      <div><b>A plate, not a list</b><p>Collect everything, then log once.</p></div>
+      <div><b>Show the source</b><p>A number is only useful if you believe it.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Part 1 decisions -->
+<div class="narrow">
+  <div class="dec">
+    <div class="eyebrow rv">01 · Search</div>
+    <h3 class="rv">Find the dal you ate,<span>not forty cousins of it.</span></h3>
+    <div class="comp rv" style="max-width:380px"><img src="img/p_list.webp" alt="Search results for dal, each with a Dish tag, protein, katori size and calories" style="width:320px"></div>
+    <p class="text rv"><b>Protein sits first on every row.</b> Under the name you get the size in a katori and in grams. The Dish tag means a cooked, home-style dish, so you never log raw dal by mistake.</p>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">02 · Portion</div>
+    <h3 class="rv">Katoris first.<span>Grams when you want them.</span></h3>
+  </div>
+</div>
+<div class="wrap">
+  <div class="flank">
+    <div class="side rv">
+      <figure class="ln r"><img src="img/o_dal.webp" alt=""><figcaption>1 katori<br>= 150 g</figcaption></figure>
+    </div>
+    <div class="comp rv"><img src="img/p_porthead.webp" alt="Portion, Household or Grams" style="width:480px"><img src="img/p_chips.webp" alt="Katori, Bowl, Cup, Tbsp" style="width:480px"><img src="img/p_qty.webp" alt="1 and a half katori equals 225 g" style="width:480px"></div>
+    <div class="side rv">
+      <figure class="ln l"><img src="img/o_rice.webp" alt=""><figcaption>switch to<br>grams anytime</figcaption></figure>
+    </div>
+  </div>
+</div>
+<div class="narrow">
+  <p class="dec text rv" style="padding-top:0;margin-top:26px;text-align:center"><b>Every household unit has a fixed weight behind it.</b> You tap 1½ and the app shows the 225 g it means, so you learn the conversion without doing it.</p>
+
+  <div class="dec">
+    <div class="eyebrow rv">03 · Exact macros</div>
+    <h3 class="rv">Every number<span>has a source.</span></h3>
+    <div class="comp rv"><img src="img/p_totals.webp" alt="270 kcal, protein 13 g, carbs 36 g, fat 8 g" style="width:480px"><img src="img/p_protein.webp" alt="13 g protein, 9% of today's 144 g" style="width:366px"><img src="img/p_source.webp" alt="Verified, IFCT 2017 (ICMR-NIN), home recipe, Details" style="width:480px"></div>
+    <p class="text rv"><b>Values come from IFCT 2017, India's food tables from ICMR-NIN,</b> and from USDA where IFCT has a gap. A home recipe is worked out from its ingredients. Tap Details and you see exactly where the 270 kcal came from.</p>
+    <span class="callout rv">Make the source visible</span>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">04 · The plate</div>
+    <h3 class="rv">Build the plate,<span>then log it once.</span></h3>
+  </div>
+</div>
+<div class="wrap">
+  <div class="flank" style="align-items:stretch">
+    <div class="side rows rv">
+      <figure class="ln r"><img src="img/o_dal.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/o_egg.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/o_roti.webp" alt=""></figure>
+    </div>
+    <div class="comp rv"><img src="img/p_items.webp" alt="Dal tadka 1 and a half katori, boiled egg 2 eggs, roti 2 rotis, each with plus and minus" style="width:480px"></div>
+    <div class="side rv" style="justify-content:center"><p class="hand">change any item<br>right here</p></div>
+  </div>
+</div>
+<div class="narrow">
+  <div class="comp rv" style="margin-top:28px;background:transparent;box-shadow:none;padding:0"><img src="img/p_actions.webp" alt="Log now or Add to plate" style="width:480px"></div>
+  <p class="dec text rv" style="padding-top:0;text-align:center"><b>Each item has two choices: Log now, or Add to plate.</b> The plate keeps a running total in a green bar at the bottom, so you can keep adding without losing count.</p>
+  <div class="comp flat rv" style="margin-top:30px"><img src="img/p_bar.webp" alt="3 items, 650 kcal, 32 g protein, Dinner, View" style="width:480px"></div>
+
+  <div class="dec">
+    <div class="eyebrow rv">05 · Your day</div>
+    <h3 class="rv">Show what the plate<span>does for your day.</span></h3>
+    <div class="comp rv"><img src="img/p_plprot.webp" alt="This plate gives 32 g protein, 22% of today's 144 g" style="width:480px"><img src="img/p_impact.webp" alt="Left today 1,186 to 916 kcal" style="width:480px"><img src="img/p_log.webp" alt="Log dinner, 650 kcal" style="width:480px"></div>
+    <p class="text rv"><b>Before you log, you see the result.</b> This plate covers 22% of today's protein, and the bar shows what's left after it. Then one button logs all three items to dinner.</p>
+    <span class="callout rv">Say what it means, not only the number</span>
+  </div>
+</div>
+
+<section class="wrap">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">Early testers</div>
+    <h2>Friends used it.<span>They still found things.</span></h2>
+  </div>
+  <div class="cards3">
+    <div class="tcard rv"><div class="n">01</div><div class="q">"Most people don't track workouts."</div><p>My first user told me this. At the time I had a whole Workouts tab.</p><div class="chg">What changed</div><p>Workouts became a setting, off by default. The app went from 5 tabs to 4.</p></div>
+    <div class="tcard rv"><div class="n">02</div><div class="q">They skipped age and height.</div><p>Without them, the daily targets were wrong from day one.</p><div class="chg">What changed</div><p>Age and height became required, with a BMI card that shows why they matter.</p></div>
+    <div class="tcard rv"><div class="n">03</div><div class="q">The diary felt cramped.</div><p>Meals, totals and items fought for the same space.</p><div class="chg">What changed</div><p>I redesigned the diary around meals, with the day's totals on top.</p></div>
+  </div>
+</section>
+
+<!-- ================= PART 2 ================= -->
+<div class="part wrap" id="part2">
+  <div class="num rv">Part 2</div>
+  <h2 class="rv">Cook.<span>Dinner from what you have.</span></h2>
+  <p class="rv">Logging tells you what you ate. Most students I lift with had a different problem: deciding what to eat at all.</p>
+</div>
+
+<section class="wrap">
+  <div class="split">
+    <figure class="rv">
+      <img src="img/il_fridge.webp" alt="Illustration of a student at an open fridge holding onion, tomatoes and paneer, unsure what to cook">
+      <figcaption class="label-ill">Illustration</figcaption>
+    </figure>
+    <div class="rv">
+      <div class="eyebrow">The problem</div>
+      <h2>I know what's in my fridge.<span>I don't know what to make.</span></h2>
+      <p class="lead">There's onion, two tomatoes, some paneer and soya chunks. There's also a protein target. Recipe apps don't know about either.</p>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">How it goes today</div>
+    <h2>Deciding dinner<span>at 8 pm.</span></h2>
+  </div>
+  <div class="steps">
+    <div class="step rv"><img src="img/o_onion.webp" alt=""><div class="n">01</div><b>Open the fridge</b><p>Onion, tomatoes, paneer. That's it.</p></div>
+    <div class="step rv"><img src="img/o_paneer.webp" alt=""><div class="n">02</div><b>Search a recipe</b><p>"Paneer recipe" on YouTube. Ten minutes of scrolling.</p></div>
+    <div class="step rv"><img src="img/o_tomato.webp" alt=""><div class="n">03</div><b>It needs cream</b><p>You don't have cream. Back to scrolling.</p></div>
+    <div class="step hl rv"><img src="img/o_soya.webp" alt=""><div class="n">04</div><b>Cook anyway, guess the macros</b><p>Was that 20 g protein or 40? No way to tell.</p></div>
+    <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Skip logging</b><p>A homemade dish is the hardest thing to log.</p></div>
+  </div>
+  <p class="punch rv">The recipe was never the hard part.<br>Knowing if it <span class="u">fits my day</span> was.</p>
+</section>
+
+<section class="wrap" style="padding-top:20px">
+  <div class="rv" style="text-align:center">
+    <div class="eyebrow">Four gaps</div>
+    <h2>What Cook had<span>to answer.</span></h2>
+  </div>
+  <div class="gaps">
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_onion.webp" alt=""></div><div class="n">01</div><b>What can I make with this?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_paneer.webp" alt=""></div><div class="n">02</div><b>Will it get me to my protein?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_tomato.webp" alt=""></div><div class="n">03</div><b>Do I need anything I don't have?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/o_soya.webp" alt=""></div><div class="n">04</div><b>How much of it should I eat?</b></div>
+  </div>
+</section>
+
+<div class="narrow">
+  <div class="dec">
+    <div class="eyebrow rv">01 · When it shows up</div>
+    <h3 class="rv">A nudge at dinner time,<span>not a banner all day.</span></h3>
+    <div class="comp flat rv"><img src="img/c_nudge.webp" alt="What's for dinner? 3 dishes fit tonight" style="width:320px"></div>
+    <p class="text rv"><b>I first put an "Add food" banner on the home screen.</b> I took it out, because people log after eating, not before. Cook got its own tab, and about an hour before dinner a slim card says how many dishes fit. The reminder is off unless you turn it on.</p>
+    <div class="comp flat rv" style="margin-top:30px"><img src="img/c_cooktab.webp" alt="Cook tab icon" style="width:97px"></div>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">02 · What you have</div>
+    <h3 class="rv">Type it,<span>or just say it.</span></h3>
+  </div>
+</div>
+<div class="wrap">
+  <div class="voice rv">
+    <img class="o" src="img/o_onion.webp" alt="Onion"><img class="o" src="img/o_tomato.webp" alt="Tomatoes"><img class="o" src="img/o_paneer.webp" alt="Paneer"><img class="o" src="img/o_soya.webp" alt="Soya chunks">
+    <div class="arrow">→</div>
+    <div class="comp" style="margin:0"><img src="img/c_quote.webp" alt="Onion, two tomatoes, paneer and some soya chunks" style="width:460px"><img src="img/c_heard.webp" alt="Chips: Onion, Tomato, Paneer, Soya chunks" style="width:460px"></div>
+  </div>
+</div>
+<div class="narrow">
+  <p class="dec text rv" style="padding-top:0;margin-top:26px;text-align:center"><b>You tap the mic and say what you see.</b> Each ingredient comes back as a chip you can remove. Standing at the fridge with one hand on the door, talking is faster than typing.</p>
+  <div class="comp rv" style="max-width:420px"><img src="img/c_dock.webp" alt="4 picked, Onion, Tomato, Paneer, Add more: type or say, Show 3 dishes" style="width:360px"></div>
+
+  <div class="dec">
+    <div class="eyebrow rv">03 · The pantry</div>
+    <h3 class="rv">Salt and oil shouldn't<span>count as missing.</span></h3>
+    <div class="comp flat rv"><img src="img/c_always.webp" alt="6 staples always counted: salt, oil, haldi, jeera and 2 more" style="width:440px"></div>
+    <p class="text rv"><b>Every Indian kitchen has salt, oil, haldi and jeera.</b> I count six staples as always there, so a dish never shows up as "missing 4 items" because of spices.</p>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">04 · Dishes that fit</div>
+    <h3 class="rv">Rank dishes by what's<span>left in your day.</span></h3>
+    <div class="comp flat rv"><img src="img/c_left.webp" alt="Left today: 520 kcal, 28 g protein, Dinner" style="width:440px"></div>
+  </div>
+</div>
+<div class="wrap">
+  <div class="flank" style="grid-template-columns:minmax(0,340px) minmax(0,480px)">
+    <figure class="rv"><img src="img/o_bhurji.webp" alt="Paneer bhurji in an iron kadai"></figure>
+    <div class="comp rv"><img src="img/c_besttext.webp" alt="Paneer bhurji, ready to cook, 15 min, serves 2. 2 katoris fits your 520 kcal: 410 kcal, closes 26 of your 28 g protein" style="width:480px"></div>
+  </div>
+</div>
+<div class="narrow">
+  <p class="dec text rv" style="padding-top:0;margin-top:26px;text-align:center"><b>Cook starts from your numbers, not from a recipe list.</b> With 520 kcal and 28 g protein left, paneer bhurji wins: 2 katoris use 410 kcal and close 26 g of the protein.</p>
+  <span class="callout rv" style="display:table;margin:26px auto 0">Answer "will it fit?" before "how do I make it?"</span>
+
+  <div class="dec">
+    <div class="eyebrow rv">05 · Ingredients</div>
+    <h3 class="rv">Show what you have<span>before what you need.</span></h3>
+    <div class="comp rv" style="max-width:400px"><img src="img/c_ingr.webp" alt="Ingredients for 2 people, 3 of 5 in your kitchen: paneer, onion and tomato in your kitchen, coriander optional, pantry basics counted" style="width:320px"></div>
+    <p class="text rv"><b>Green ticks mark what's already in your kitchen.</b> Coriander is marked optional, so it never blocks you. Quantities are in katoris first, the same language as logging.</p>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">06 · Cooking</div>
+    <h3 class="rv">One step, one line,<span>one timer.</span></h3>
+    <div class="comp rv"><img src="img/c_steptext.webp" alt="Add tomato, haldi, chilli and salt. Cook till the tomato turns soft." style="width:404px"><img src="img/c_timer.webp" alt="About 4 min, on medium heat, Start timer" style="width:468px"></div>
+    <p class="text rv"><b>Big text you can read from the stove.</b> Each step tells you when it's done in words you'd use, "till the tomato turns soft", and gives a timer only when time matters.</p>
+  </div>
+
+  <div class="dec">
+    <div class="eyebrow rv">07 · Log it</div>
+    <h3 class="rv">When it's cooked,<span>it's already counted.</span></h3>
+    <div class="comp rv"><img src="img/c_nutr.webp" alt="13 g protein per katori, 205 kcal per katori, 2 katoris fit what's left today" style="width:480px"><img src="img/c_portion.webp" alt="Your portion 410 kcal, 26 g protein, 2 katoris" style="width:468px"><img src="img/c_logbtn.webp" alt="Log 2 katoris to Dinner" style="width:480px"></div>
+    <p class="text rv"><b>This is where the two features meet.</b> The dish is already worked out per katori, so logging a home-cooked dinner is one button, the hardest log in Part 1 made the easiest.</p>
+  </div>
+</div>
+
+<!-- LEARNINGS -->
+<section class="wrap" style="padding-top:150px">
+  <div class="rv">
+    <div class="eyebrow">What building it taught me</div>
+    <h2>Designing it was half.<span>Shipping it was the other half.</span></h2>
+  </div>
+  <div class="next3">
+    <div class="rv"><div class="n">01</div><b>The build drifted from Figma</b><p>My first Android build didn't look like my designs. I went screen by screen and fixed spacing, type and colour until it matched.</p></div>
+    <div class="rv"><div class="n">02</div><b>Ask before adding</b><p>A whole Workouts tab turned into a setting after one honest conversation. Cutting it made the app clearer.</p></div>
+    <div class="rv"><div class="n">03</div><b>Name things like people do</b><p>Katori, roti, "Dish" versus "Ingredient". The words did more for trust than any screen.</p></div>
+  </div>
+</section>
+
+<section class="wrap">
+  <div class="rv">
+    <div class="eyebrow">Handoff</div>
+    <p class="big-quiet">Live is a beginning.</p>
+    <p class="lead">Version 1.0 is out on Android, with iPhone built from the same designs. It has a food list I can update without a new release, and source labels on every value.</p>
+  </div>
+  <div class="next3">
+    <div class="rv"><div class="n">01</div><b>Back to users</b><p>Run a proper survey with gym-goers and add what I hear to this page.</p></div>
+    <div class="rv"><div class="n">02</div><b>More dishes</b><p>Grow the home-style list beyond North Indian food.</p></div>
+    <div class="rv"><div class="n">03</div><b>Keep improving Cook</b><p>Learn which dishes people actually cook and rank those higher.</p></div>
+  </div>
+</section>
+
+<div class="thanks rv">
+  <img src="img/phulka-wave.webp" alt="Phulka, Sculpt's mascot, waving">
+  <p class="big-quiet">Thanks for reading.</p>
+  <p style="margin-top:24px"><a class="inside" href="https://tanmayratna.github.io/sculpt-site/">See Sculpt's site →</a></p>
+</div>
+
+<footer><span>Tanmay Ratna</span><span>Sculpt case study</span></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
