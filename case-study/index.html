@@ -121,7 +121,7 @@ section.first{padding-top:var(--in)}
 /* gaps */
 .gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:var(--in)}
 .gap{text-align:center}
-.gap .plate-bg{background:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #f3f0e9,0 18px 40px -28px rgba(40,30,10,.4)}
+.gap .plate-bg{background:var(--bg);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #fff,0 18px 40px -28px rgba(40,30,10,.4)}
 .gap .plate-bg img{width:78%}
 .gap .n{font-family:var(--hand);font-size:28px;color:var(--green);margin-top:16px}
 .gap b{display:block;font-size:18px;line-height:1.3;margin-top:2px}
@@ -302,12 +302,11 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   .glimpse figure:first-child{display:none}
   .split > figure{order:2}
   .foodgrid{grid-template-columns:repeat(4,1fr);gap:6px}
-  .vs .vis img.dull{max-width:46%}
   .vs .vis img{max-width:100%!important}
   .flank,.flank[style]{grid-template-columns:1fr 1fr!important;gap:12px 8px}
   .flank > .comp{grid-column:1/-1;order:2;width:100%}
   .flank .rows,.flank > .side:has(.hand),.flank > figure{grid-column:1/-1}
-  .flank > .side:has(.hand){order:3}
+  .flank > .side:has(.hand){order:3;text-align:center}
   .flank .side img{width:84px}
   .flank .bhurji{max-width:230px}
 }
@@ -464,7 +463,6 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
         <li>One item at a time</li>
         <li>No idea where a number came from</li>
       </ul>
-      <div class="vis"><img class="dull" src="img/f_rice.webp" alt=""></div>
     </div>
     <div class="us rv">
       <h4>Sculpt</h4>
@@ -562,7 +560,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </div>
 <div class="narrow">
   <div class="comp rv" style="margin-top:28px;background:transparent;box-shadow:none;padding:0"><img src="img/p_actions.webp" alt="Log now or Add to plate" style="width:480px"></div>
-  <p class="dec text rv" style="padding-top:0;text-align:center"><b>Each item has two choices: Log now, or Add to plate.</b> The plate keeps a running total in a green bar at the bottom, so you can keep adding without losing count.</p>
+  <p class="dec text rv" style="padding-top:0;margin-top:22px;text-align:center"><b>Each item has two choices: Log now, or Add to plate.</b> The plate keeps a running total in a green bar at the bottom, so you can keep adding without losing count.</p>
   <div class="comp flat rv" style="margin-top:30px"><img src="img/p_bar.webp" alt="3 items, 650 kcal, 32 g protein, Dinner, View" style="width:480px"></div>
 
   <div class="dec">
