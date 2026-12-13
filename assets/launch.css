@@ -47,7 +47,7 @@ section { position: relative; }
 .nav .links .btn { font-size: 13px; padding: 6px 14px; color: #fff; }
 
 /* Phone */
-.phone { position: relative; width: 300px; flex: none; border-radius: 46px; padding: 11px; background: linear-gradient(145deg, #3a3a3c, #0b0b0c 40%, #1c1c1e); box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 0 50px 100px -20px rgba(0,0,0,.55), 0 30px 60px -30px rgba(0,0,0,.6); }
+.phone { --frame: 3.5px; position: relative; width: 300px; flex: none; border-radius: 46px; padding: 11px; background: linear-gradient(120deg, #f8f6f1 0%, #e6e1d8 18%, #f4f1eb 40%, #ddd7cc 68%, #f1ede6 86%, #e3ddd3 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), inset 0 -2px 3px rgba(120,105,85,.18), 0 0 0 1px rgba(70,60,48,.16), 0 50px 100px -20px rgba(0,0,0,.55), 0 30px 60px -30px rgba(0,0,0,.6); }
 .phone .screen { position: relative; width: 100%; aspect-ratio: 720 / 1600; border-radius: 36px; overflow: hidden; background: #fff; }
 .phone .screen > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; }
 
@@ -137,7 +137,7 @@ section { position: relative; }
 .wall:hover .track { animation-play-state: paused; }
 .track .phone { width: 220px; padding: 8px; border-radius: 36px; flex: none; }
 .track .phone .screen { border-radius: 29px; }
-.track figure { margin: 0; }
+.track figure { margin: 0; flex: none; }
 .track figcaption { text-align: center; color: var(--grey); font-size: 14px; margin-top: 16px; }
 @keyframes drift { to { transform: translateX(-50%); } }
 
@@ -226,6 +226,16 @@ footer a { color: #424245; }
 .story.light .head .lede { margin: 22px auto 0; }
 .story.light .chap .n { color: var(--green-deep); }
 .story.light .chap p { color: #6e6e73; }
-.story.light .phone { box-shadow: inset 0 0 0 1.5px rgba(255,255,255,.14), 0 40px 80px -24px rgba(0,0,0,.35); }
+.story.light .phone { box-shadow: inset 0 0 0 1px rgba(255,255,255,.75), inset 0 -2px 3px rgba(120,105,85,.18), 0 0 0 1px rgba(70,60,48,.2), 0 40px 80px -24px rgba(0,0,0,.35); }
 .t-dark .mascot { width: 130px; }
 @media (max-width: 860px) { .t-dark .mascot { position: static; width: 110px; margin: 20px 0 0 auto; } }
+
+/* Pixel 11 Pro style front, light Porcelain frame (drawn in CSS) */
+.phone::before { content: ""; position: absolute; inset: var(--frame); border-radius: calc(46px - var(--frame)); background: #08090b; box-shadow: inset 0 0 0 1px rgba(0,0,0,.6); }
+.phone::after { content: ""; position: absolute; right: -2.5px; top: 21%; width: 3px; height: 25%; border-radius: 0 2px 2px 0; background: linear-gradient(to bottom, #d9d3c8 0 26%, transparent 26% 36%, #d9d3c8 36% 100%); }
+.phone .screen { z-index: 1; }
+.phone .screen::after { content: ""; position: absolute; z-index: 5; top: 1%; left: 50%; width: 3.9%; aspect-ratio: 1; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(circle at 38% 36%, #353a46 0 14%, #111216 34%, #050506 70%); box-shadow: 0 0 0 1px rgba(0,0,0,.35); pointer-events: none; }
+.tile .phone { --frame: 3px; }
+.tile .phone::before { border-radius: calc(38px - var(--frame)); }
+.track .phone { --frame: 2.75px; }
+.track .phone::before { border-radius: calc(36px - var(--frame)); }
