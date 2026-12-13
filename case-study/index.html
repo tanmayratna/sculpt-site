@@ -51,27 +51,55 @@ section.first{padding-top:var(--in)}
 .intro{text-align:center}
 .label-ill{font-size:12px;color:var(--slate);margin-top:10px;letter-spacing:.04em}
 
+/* food cut-outs carry their own soft shadow */
+img[src*="img/h_"]{filter:drop-shadow(0 14px 16px rgba(70,45,15,.18))}
+.step img[src*="img/h_"]{filter:grayscale(1) sepia(.25) contrast(.95) brightness(1.02) drop-shadow(0 10px 12px rgba(70,45,15,.14))}
+.ill{border-radius:28px;overflow:hidden;box-shadow:0 30px 60px -40px rgba(40,30,10,.4)}
+.ill img{width:100%}
 /* hero */
-.hero{padding:60px 0 40px}
-.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
-.hero .sub{font-size:22px;line-height:1.4;color:var(--mute);margin-top:28px;max-width:520px}
+.hero{padding:40px 0 0;position:relative}
+.hero-top{text-align:center}
+.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
+.chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+.hero h1{margin-top:26px}
+.hero .sub{font-size:22px;line-height:1.45;color:var(--mute);margin:24px auto 0;max-width:640px}
 .hero .sub b{color:var(--ink);font-weight:600}
-.inside{display:inline-block;margin-top:34px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
-.stage{position:relative;height:560px}
-.stage .plate{position:absolute;z-index:2;left:50%;top:50%;width:400px;transform:translate(-50%,-50%) rotate(-4deg);border-radius:26px;background:#fff;box-shadow:0 40px 80px -30px rgba(40,30,10,.35),0 2px 6px rgba(0,0,0,.05);overflow:hidden}
-.stage .plate img{width:100%}
-.stage .bar{position:absolute;z-index:3;left:50%;top:79%;width:360px;transform:translate(-46%,0) rotate(-4deg);filter:drop-shadow(0 18px 24px rgba(16,138,90,.28))}
-.stage .obj{position:absolute;width:190px;z-index:1}
-.stage .o1{left:-10px;top:10px}
-.stage .o2{right:-20px;top:-10px;width:200px}
-.stage .o3{right:0;bottom:30px;width:170px}
-.stage .note{position:absolute;left:30%;top:-34px;transform:rotate(-5deg);text-align:center}
-.stage .note svg{display:block;margin:2px auto 0;transform:rotate(58deg)}
-.meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);margin-top:70px;padding-top:28px}
-.meta div{font-size:15px}
-.meta small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:6px}
-.live{display:inline-flex;align-items:center;gap:8px}
-.live:before{content:"";width:9px;height:9px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px #cfe9dc}
+.inside{display:inline-block;margin-top:30px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
+.table{position:relative;height:640px;max-width:1160px;margin:30px auto 0}
+.thali{position:absolute;left:50%;top:50%;width:580px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
+ background:radial-gradient(circle at 50% 50%,#f1efe9 0 60%,#e4e1d9 60.5% 63%,#efede6 63.5% 100%);
+ box-shadow:0 50px 80px -50px rgba(60,45,20,.35),inset 0 2px 0 #fff}
+.table .plate{position:absolute;z-index:2;left:50%;top:47%;width:390px;transform:translate(-50%,-50%) rotate(-4deg);border-radius:26px;background:#fff;box-shadow:0 40px 70px -34px rgba(40,30,10,.4),0 2px 6px rgba(0,0,0,.05);overflow:hidden}
+.table .plate img{width:100%}
+.table .bar{position:absolute;z-index:3;left:50%;top:76%;width:350px;transform:translate(-46%,0) rotate(-4deg);filter:drop-shadow(0 18px 24px rgba(16,138,90,.28))}
+.table .obj{position:absolute;z-index:1;width:170px}
+.table .o1{left:calc(50% - 400px);top:40px}
+.table .o2{left:calc(50% + 225px);top:30px;width:180px}
+.table .o3{left:calc(50% + 230px);bottom:60px;width:150px}
+.table .o4{left:calc(50% - 380px);bottom:50px;width:160px}
+.table .note{position:absolute;left:calc(50% - 600px);top:43%;transform:rotate(-6deg);text-align:left}
+.table .note svg{display:block;margin:6px 0 0 70px}
+.table .note2{position:absolute;left:calc(50% + 420px);top:48%;transform:rotate(5deg);font-size:23px;color:var(--green)}
+
+/* project facts */
+.facts{position:relative;z-index:4;display:grid;grid-template-columns:1.1fr 1fr 1.4fr .9fr;background:#fff;border-radius:28px;box-shadow:0 30px 60px -40px rgba(40,30,10,.35);margin-top:10px}
+.facts > div{padding:28px 30px;border-left:1px solid var(--line)}
+.facts > div:first-child{border-left:0}
+.facts small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--green);font-weight:700;margin-bottom:12px}
+.facts .v{font-size:20px;font-weight:700;letter-spacing:-.01em;line-height:1.25}
+.facts .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.facts .tags span,.facts .tags a{font-size:13px;color:var(--mute);background:var(--bg);border-radius:999px;padding:4px 11px;text-decoration:none}
+.facts .tags a{color:var(--ink);font-weight:600;background:#e7f3ec}
+.path{list-style:none;margin-top:2px}
+.path li{position:relative;padding:0 0 10px 22px;font-size:15px;color:var(--mute);line-height:1.35}
+.path li:before{content:"";position:absolute;left:3px;top:6px;width:9px;height:9px;border-radius:50%;border:2px solid var(--green);background:#fff}
+.path li:after{content:"";position:absolute;left:8px;top:18px;bottom:0;border-left:2px dotted #b9dcc9}
+.path li:last-child{padding-bottom:0;color:var(--ink);font-weight:600}
+.path li:last-child:before{background:var(--green)}
+.path li:last-child:after{display:none}
+.live{display:inline-flex;align-items:center;gap:10px}
+.live:before{content:"";width:10px;height:10px;border-radius:50%;background:var(--green);box-shadow:0 0 0 0 rgba(16,138,90,.45);animation:pulse 2.4s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(16,138,90,.45)}70%{box-shadow:0 0 0 10px rgba(16,138,90,0)}100%{box-shadow:0 0 0 0 rgba(16,138,90,0)}}
 
 /* glimpse */
 .glimpse{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
@@ -122,7 +150,7 @@ section.first{padding-top:var(--in)}
 .gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:var(--in)}
 .gap{text-align:center}
 .gap .plate-bg{background:var(--bg);border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #fff,0 18px 40px -28px rgba(40,30,10,.4)}
-.gap .plate-bg img{width:78%}
+.gap .plate-bg img{width:64%}
 .gap .n{font-family:var(--hand);font-size:28px;color:var(--green);margin-top:16px}
 .gap b{display:block;font-size:18px;line-height:1.3;margin-top:2px}
 
@@ -191,6 +219,23 @@ section.first{padding-top:var(--in)}
 .voice .arrow{font-size:30px;color:var(--slate);text-align:center}
 
 /* closing */
+/* lessons */
+.lessons{list-style:none;margin-top:var(--in);border-bottom:1px solid var(--line)}
+.lessons li{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:32px;align-items:start;padding:38px 0;border-top:1px solid var(--line)}
+.lessons .k{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--green)}
+.lessons h4{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
+.lessons p{font-size:17px;color:var(--mute);line-height:1.55;padding-top:4px}
+/* handoff */
+.handoff{background:#e8f3ed;border-radius:36px;padding:72px 64px;position:relative;overflow:hidden}
+.handoff .eyebrow{color:var(--green)}
+.handoff .lead{max-width:620px}
+.road{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;position:relative}
+.road:before{content:"";position:absolute;left:24px;right:24px;top:23px;border-top:2px dashed #9fcdb4}
+.road li{position:relative}
+.road .dot{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--green);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #e8f3ed,0 10px 20px -12px rgba(16,138,90,.5);position:relative}
+.road li:first-child .dot{background:var(--green);color:#fff}
+.road b{display:block;font-size:20px;margin:20px 0 6px;letter-spacing:-.01em}
+.road p{font-size:15.5px;color:var(--mute);max-width:300px}
 .big-quiet{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--in)}
 .next3 > div{border-top:2px solid var(--ink);padding-top:16px}
@@ -208,11 +253,27 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 
 @media (max-width:900px){
   :root{--sec:120px;--in:44px;--dec:96px}
-  .hero-grid,.split,.glimpse,.vs,.personas{grid-template-columns:1fr}
+  .split,.glimpse,.vs,.personas{grid-template-columns:1fr}
+  .table .note,.table .note2{display:none}
+  .table{height:auto;aspect-ratio:1/.86;max-width:760px}
+  .thali{width:76%}
+  .table .plate{width:52%;border-radius:22px}
+  .table .bar{width:47%}
+  .table .obj{width:22%}
+  .table .o1{left:2%;top:4%}
+  .table .o2{left:auto;right:2%;top:2%;width:24%}
+  .table .o3{left:auto;right:4%;bottom:6%;width:20%}
+  .table .o4{left:3%;bottom:6%;width:21%}
+  .facts{grid-template-columns:1fr 1fr}
+  .facts > div:nth-child(3){border-left:0}
+  .facts > div:nth-child(n+3){border-top:1px solid var(--line)}
+  .lessons li{grid-template-columns:90px 1fr;gap:10px 24px}
+  .lessons li p{grid-column:2}
+  .lessons .k{font-size:48px}
+  .handoff{padding:56px 40px}
   .split{gap:36px}
   .glimpse{gap:40px}
   .glimpse .g2{margin-top:0}
-  .meta{grid-template-columns:1fr 1fr}
   .steps,.gaps{grid-template-columns:1fr 1fr}
   .tl,.cards3,.next3{grid-template-columns:1fr}
   .tl:before{display:none}
@@ -240,20 +301,37 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   p.lead{font-size:17px;margin-top:16px}
   .eyebrow{font-size:12px;margin-bottom:12px}
   .hand{font-size:24px}
-  /* hero collage scaled to the screen */
-  .hero{padding:24px 20px 0}
-  .hero .sub{font-size:18px;margin-top:18px}
-  .inside{margin-top:24px}
-  .stage{height:auto;aspect-ratio:1/1.08;margin-top:24px}
-  .stage .plate{width:76%;border-radius:20px}
-  .stage .bar{width:72%;top:80%}
-  .stage .obj{width:26%}
-  .stage .o1{left:-2%;top:0}
-  .stage .o2{right:-2%;top:-2%;width:28%}
-  .stage .o3{right:0;bottom:2%;width:24%}
-  .stage .note{display:none}
-  .meta{margin-top:36px;gap:18px;padding-top:22px}
-  .meta div{font-size:14px}
+  /* hero scaled to the screen */
+  .hero{padding:20px 20px 0}
+  .chip{font-size:11px;padding:7px 13px}
+  .hero h1{margin-top:18px}
+  .hero .sub{font-size:17px;margin-top:16px}
+  .inside{margin-top:22px}
+  .table{aspect-ratio:1/1;margin-top:18px}
+  .thali{width:92%}
+  .table .plate{width:70%;border-radius:18px}
+  .table .bar{width:64%;top:75%}
+  .table .obj{width:25%}
+  .table .o1{left:-1%;top:2%}
+  .table .o2{right:-1%;top:0;width:27%}
+  .table .o3{right:0;bottom:3%;width:22%}
+  .table .o4{left:0;bottom:4%;width:23%}
+  .facts{grid-template-columns:1fr;border-radius:22px;margin-top:8px}
+  .facts > div{padding:20px 22px;border-left:0!important}
+  .facts > div+div{border-top:1px solid var(--line)}
+  .facts .v{font-size:18px}
+  .lessons li{grid-template-columns:1fr;gap:8px;padding:28px 0}
+  .lessons li p{grid-column:1}
+  .lessons .k{font-size:40px}
+  .lessons h4{font-size:21px}
+  .lessons p{font-size:15.5px}
+  .handoff{padding:40px 22px;border-radius:26px}
+  .road{grid-template-columns:1fr;gap:26px;margin-top:36px}
+  .road:before{left:23px;right:auto;top:24px;bottom:24px;border-top:0;border-left:2px dashed #9fcdb4}
+  .road li{display:grid;grid-template-columns:48px 1fr;column-gap:16px}
+  .road li .dot{grid-row:1/span 2}
+  .road b{margin:2px 0 4px;font-size:18px}
+  .road p{font-size:15px}
   section.near{padding-top:56px}
   .gcard{padding:14px;border-radius:22px}
   .cap{font-size:14px}
@@ -320,30 +398,32 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </nav>
 
 <!-- HERO -->
-<header class="hero wrap">
-  <div class="hero-grid">
-    <div class="rv">
-      <div class="eyebrow">Case study · Android &amp; iPhone</div>
-      <h1>Sculpt<span class="dot">.</span></h1>
-      <p class="sub">A calorie and protein tracker that counts in <b>katoris and rotis</b>.<br>I designed it and built it for the way North Indians actually eat.</p>
-      <a class="inside" href="#start">Inside the project ↓</a>
-    </div>
-    <div class="stage rv" aria-hidden="true">
-      <img class="obj o1" src="img/f_dal.webp" alt="">
-      <img class="obj o2" src="img/f_roti.webp" alt="">
-      <img class="obj o3" src="img/f_egg.webp" alt="">
-      <div class="plate"><img src="img/p_items.webp" alt=""></div>
-      <img class="bar" src="img/p_bar.webp" alt="">
-      <div class="note hand">tonight's dinner,<br>one plate
-        <svg width="70" height="40" viewBox="0 0 70 40" fill="none"><path d="M4 6 C 20 34, 44 36, 64 22" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round"/><path d="M56 16 L65 22 L55 27" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      </div>
+<header class="hero">
+  <div class="hero-top wrap rv">
+    <div class="chip"><i></i>Case study · Android &amp; iPhone</div>
+    <h1>Sculpt<span class="dot">.</span></h1>
+    <p class="sub">A calorie and protein tracker that counts in <b>katoris and rotis</b>. I designed it and built it for the way North Indians actually eat.</p>
+    <a class="inside" href="#start">Inside the project ↓</a>
+  </div>
+  <div class="table rv" aria-hidden="true">
+    <div class="thali"></div>
+    <img class="obj o1" src="img/h_dal.webp" alt="">
+    <img class="obj o2" src="img/h_roti.webp" alt="">
+    <img class="obj o3" src="img/h_egg.webp" alt="">
+    <img class="obj o4" src="img/h_rice.webp" alt="">
+    <div class="plate"><img src="img/p_items.webp" alt=""></div>
+    <img class="bar" src="img/p_bar.webp" alt="">
+    <div class="note hand">tonight's dinner,<br>one plate
+      <svg width="90" height="44" viewBox="0 0 90 44" fill="none"><path d="M4 8 C 24 40, 56 40, 84 22" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round"/><path d="M75 15 L85 22 L74 28" stroke="#3b3b3b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </div>
   </div>
-  <div class="meta rv">
-    <div><small>My role</small>Everything. Research, UX, UI, motion and the build</div>
-    <div><small>The scope</small>Two features in this story: plate logging and Cook</div>
-    <div><small>The journey</small>Sketches, then 5 journeys and 30 screens in Figma, then the app</div>
-    <div><small>Today</small><span class="live">Live, v1.0 out</span></div>
+  <div class="wrap">
+    <div class="facts rv">
+      <div><small>My role</small><div class="v">Everything.</div><div class="tags"><span>Research</span><span>UX</span><span>UI</span><span>Motion</span><span>The build</span></div></div>
+      <div><small>The scope</small><div class="v">Two features in this story</div><div class="tags"><a href="#part1">Plate logging</a><a href="#part2">Cook</a></div></div>
+      <div><small>The journey</small><ol class="path"><li>Sketches</li><li>5 journeys and 30 screens in Figma</li><li>The app</li></ol></div>
+      <div><small>Today</small><div class="v live">Live, v1.0 out</div></div>
+    </div>
   </div>
 </header>
 
@@ -371,7 +451,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
       <p class="lead">My dinner is dal, two rotis and sometimes eggs. The apps I tried wanted grams I never weigh and listed dishes I never eat. So I started sketching my own tracker on 11 December.</p>
     </div>
     <figure class="rv">
-      <img src="img/il_mess.webp" alt="Illustration of a young man at a table with a steel thali, looking at his phone, puzzled">
+      <div class="ill"><img src="img/il2_mess.webp" alt="Illustration of a young man at a table with a steel thali, looking at his phone, puzzled"></div>
       <figcaption class="label-ill">Illustration</figcaption>
     </figure>
   </div>
@@ -428,7 +508,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
       <p class="lead">A North Indian dinner is three or four things eaten together. Most trackers make you search each one, pick from forty lookalikes and type grams you guessed.</p>
     </div>
     <div class="rv foodgrid">
-      <img src="img/f_dal.webp" alt="A katori of dal tadka"><img src="img/f_roti.webp" alt="A stack of rotis"><img src="img/f_egg.webp" alt="Boiled eggs"><img src="img/f_rice.webp" alt="A bowl of rice">
+      <img src="img/h_dal.webp" alt="A katori of dal tadka"><img src="img/h_roti.webp" alt="A stack of rotis"><img src="img/h_egg.webp" alt="Boiled eggs"><img src="img/h_rice.webp" alt="A bowl of rice">
     </div>
   </div>
 </section>
@@ -439,10 +519,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>Logging one dinner<span>in a typical tracker.</span></h2>
   </div>
   <div class="steps">
-    <div class="step rv"><img src="img/f_dal.webp" alt=""><div class="n">01</div><b>Search "dal"</b><p>Forty results. Raw, cooked, restaurant. Which one is mine?</p></div>
-    <div class="step hl rv"><img src="img/f_dal.webp" alt=""><div class="n">02</div><b>Guess the grams</b><p>Nobody weighs a katori. So you type 200 and hope.</p></div>
-    <div class="step rv"><img src="img/f_roti.webp" alt=""><div class="n">03</div><b>Do it again for rotis</b><p>Is one roti 30 g or 40 g? Another guess.</p></div>
-    <div class="step rv"><img src="img/f_egg.webp" alt=""><div class="n">04</div><b>And again for eggs</b><p>Three searches for one dinner.</p></div>
+    <div class="step rv"><img src="img/h_dal.webp" alt=""><div class="n">01</div><b>Search "dal"</b><p>Forty results. Raw, cooked, restaurant. Which one is mine?</p></div>
+    <div class="step hl rv"><img src="img/h_dal.webp" alt=""><div class="n">02</div><b>Guess the grams</b><p>Nobody weighs a katori. So you type 200 and hope.</p></div>
+    <div class="step rv"><img src="img/h_roti.webp" alt=""><div class="n">03</div><b>Do it again for rotis</b><p>Is one roti 30 g or 40 g? Another guess.</p></div>
+    <div class="step rv"><img src="img/h_egg.webp" alt=""><div class="n">04</div><b>And again for eggs</b><p>Three searches for one dinner.</p></div>
     <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Stop logging</b><p>By the end of the week it feels like homework.</p></div>
   </div>
   <p class="punch rv">People don't quit because of the counting.<br>They quit because of the <span class="u">guessing</span>.</p>
@@ -484,10 +564,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>The questions I wanted<span>the app to answer.</span></h2>
   </div>
   <div class="gaps">
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_dal.webp" alt=""></div><div class="n">01</div><b>Which dal is the one I ate?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_roti.webp" alt=""></div><div class="n">02</div><b>How much is "two rotis"?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_egg.webp" alt=""></div><div class="n">03</div><b>Can I log the whole plate at once?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_rice.webp" alt=""></div><div class="n">04</div><b>Can I trust this number?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_dal.webp" alt=""></div><div class="n">01</div><b>Which dal is the one I ate?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_roti.webp" alt=""></div><div class="n">02</div><b>How much is "two rotis"?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_egg.webp" alt=""></div><div class="n">03</div><b>Can I log the whole plate at once?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_rice.webp" alt=""></div><div class="n">04</div><b>Can I trust this number?</b></div>
   </div>
 </section>
 
@@ -523,11 +603,11 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 <div class="wrap">
   <div class="flank">
     <div class="side rv">
-      <figure class="ln r"><img src="img/f_dal.webp" alt=""><figcaption>1 katori<br>= 150 g</figcaption></figure>
+      <figure class="ln r"><img src="img/h_dal.webp" alt=""><figcaption>1 katori<br>= 150 g</figcaption></figure>
     </div>
     <div class="comp rv"><img src="img/p_porthead.webp" alt="Portion, Household or Grams" style="width:480px"><img src="img/p_chips.webp" alt="Katori, Bowl, Cup, Tbsp" style="width:480px"><img src="img/p_qty.webp" alt="1 and a half katori equals 225 g" style="width:480px"></div>
     <div class="side rv">
-      <figure class="ln l"><img src="img/f_rice.webp" alt=""><figcaption>switch to<br>grams anytime</figcaption></figure>
+      <figure class="ln l"><img src="img/h_rice.webp" alt=""><figcaption>switch to<br>grams anytime</figcaption></figure>
     </div>
   </div>
 </div>
@@ -550,9 +630,9 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 <div class="wrap">
   <div class="flank" style="align-items:stretch">
     <div class="side rows rv">
-      <figure class="ln r"><img src="img/f_dal.webp" alt=""></figure>
-      <figure class="ln r"><img src="img/f_egg.webp" alt=""></figure>
-      <figure class="ln r"><img src="img/f_roti.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/h_dal.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/h_egg.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/h_roti.webp" alt=""></figure>
     </div>
     <div class="comp rv"><img src="img/p_items.webp" alt="Dal tadka 1 and a half katori, boiled egg 2 eggs, roti 2 rotis, each with plus and minus" style="width:480px"></div>
     <div class="side rv" style="justify-content:center"><p class="hand">change any item<br>right here</p></div>
@@ -595,7 +675,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 <section class="wrap first">
   <div class="split">
     <figure class="rv">
-      <img src="img/il_fridge.webp" alt="Illustration of a student at an open fridge holding onion, tomatoes and paneer, unsure what to cook">
+      <div class="ill"><img src="img/il2_fridge.webp" alt="Illustration of a student at an open fridge holding onion, tomatoes and paneer, unsure what to cook"></div>
       <figcaption class="label-ill">Illustration</figcaption>
     </figure>
     <div class="rv">
@@ -612,10 +692,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>Deciding dinner<span>at 8 pm.</span></h2>
   </div>
   <div class="steps">
-    <div class="step rv"><img src="img/f_onion.webp" alt=""><div class="n">01</div><b>Open the fridge</b><p>Onion, tomatoes, paneer. That's it.</p></div>
-    <div class="step rv"><img src="img/f_paneer.webp" alt=""><div class="n">02</div><b>Search a recipe</b><p>"Paneer recipe" on YouTube. Ten minutes of scrolling.</p></div>
-    <div class="step rv"><img src="img/f_tomato.webp" alt=""><div class="n">03</div><b>It needs cream</b><p>You don't have cream. Back to scrolling.</p></div>
-    <div class="step hl rv"><img src="img/f_soya.webp" alt=""><div class="n">04</div><b>Cook anyway, guess the macros</b><p>Was that 20 g protein or 40? No way to tell.</p></div>
+    <div class="step rv"><img src="img/h_onion.webp" alt=""><div class="n">01</div><b>Open the fridge</b><p>Onion, tomatoes, paneer. That's it.</p></div>
+    <div class="step rv"><img src="img/h_paneer.webp" alt=""><div class="n">02</div><b>Search a recipe</b><p>"Paneer recipe" on YouTube. Ten minutes of scrolling.</p></div>
+    <div class="step rv"><img src="img/h_tomato.webp" alt=""><div class="n">03</div><b>It needs cream</b><p>You don't have cream. Back to scrolling.</p></div>
+    <div class="step hl rv"><img src="img/h_soya.webp" alt=""><div class="n">04</div><b>Cook anyway, guess the macros</b><p>Was that 20 g protein or 40? No way to tell.</p></div>
     <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Skip logging</b><p>A homemade dish is the hardest thing to log.</p></div>
   </div>
   <p class="punch rv">The recipe was never the hard part.<br>Knowing if it <span class="u">fits my day</span> was.</p>
@@ -627,10 +707,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>What Cook had<span>to answer.</span></h2>
   </div>
   <div class="gaps">
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_onion.webp" alt=""></div><div class="n">01</div><b>What can I make with this?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_paneer.webp" alt=""></div><div class="n">02</div><b>Will it get me to my protein?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_tomato.webp" alt=""></div><div class="n">03</div><b>Do I need anything I don't have?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/f_soya.webp" alt=""></div><div class="n">04</div><b>How much of it should I eat?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_onion.webp" alt=""></div><div class="n">01</div><b>What can I make with this?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_paneer.webp" alt=""></div><div class="n">02</div><b>Will it get me to my protein?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_tomato.webp" alt=""></div><div class="n">03</div><b>Do I need anything I don't have?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/h_soya.webp" alt=""></div><div class="n">04</div><b>How much of it should I eat?</b></div>
   </div>
 </section>
 
@@ -652,7 +732,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </div>
 <div class="wrap">
   <div class="voice rv">
-    <img class="o" src="img/f_onion.webp" alt="Onion"><img class="o" src="img/f_tomato.webp" alt="Tomatoes"><img class="o" src="img/f_paneer.webp" alt="Paneer"><img class="o" src="img/f_soya.webp" alt="Soya chunks">
+    <img class="o" src="img/h_onion.webp" alt="Onion"><img class="o" src="img/h_tomato.webp" alt="Tomatoes"><img class="o" src="img/h_paneer.webp" alt="Paneer"><img class="o" src="img/h_soya.webp" alt="Soya chunks">
     <div class="arrow">→</div>
     <div class="comp" style="margin:0"><img src="img/c_quote.webp" alt="Onion, two tomatoes, paneer and some soya chunks" style="width:460px"><img src="img/c_heard.webp" alt="Chips: Onion, Tomato, Paneer, Soya chunks" style="width:460px"></div>
   </div>
@@ -676,7 +756,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </div>
 <div class="wrap">
   <div class="flank" style="grid-template-columns:minmax(0,340px) minmax(0,480px)">
-    <figure class="rv bhurji"><img src="img/f_bhurji.webp" alt="Paneer bhurji in an iron kadai"></figure>
+    <figure class="rv bhurji"><img src="img/h_bhurji.webp" alt="Paneer bhurji in an iron kadai"></figure>
     <div class="comp rv"><img src="img/c_besttext.webp" alt="Paneer bhurji, ready to cook, 15 min, serves 2. 2 katoris fits your 520 kcal: 410 kcal, closes 26 of your 28 g protein" style="width:480px"></div>
   </div>
 </div>
@@ -687,7 +767,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   <div class="dec">
     <div class="eyebrow rv">05 · Ingredients</div>
     <h3 class="rv">Show what you have<span>before what you need.</span></h3>
-    <div class="comp rv" style="max-width:400px"><img src="img/c_ingr.webp" alt="Ingredients for 2 people, 3 of 5 in your kitchen: paneer, onion and tomato in your kitchen, coriander optional, pantry basics counted" style="width:320px"></div>
+    <div class="comp rv" style="max-width:400px"><img src="img/c_ingr2.webp" alt="Ingredients for 2 people, 3 of 5 in your kitchen: paneer, onion and tomato in your kitchen, coriander optional, pantry basics counted" style="width:320px"></div>
     <p class="text rv"><b>Green ticks mark what's already in your kitchen.</b> Coriander is marked optional, so it never blocks you. Quantities are in katoris first, the same language as logging.</p>
   </div>
 
@@ -713,23 +793,23 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <div class="eyebrow">What building it taught me</div>
     <h2>Designing it was half.<span>Shipping it was the other half.</span></h2>
   </div>
-  <div class="next3">
-    <div class="rv"><div class="n">01</div><b>The build drifted from Figma</b><p>My first Android build didn't look like my designs. I went screen by screen and fixed spacing, type and colour until it matched.</p></div>
-    <div class="rv"><div class="n">02</div><b>Ask before adding</b><p>A whole Workouts tab turned into a setting after one honest conversation. Cutting it made the app clearer.</p></div>
-    <div class="rv"><div class="n">03</div><b>Name things like people do</b><p>Katori, roti, "Dish" versus "Ingredient". The words did more for trust than any screen.</p></div>
-  </div>
+  <ol class="lessons">
+    <li class="rv"><span class="k">01</span><h4>The build drifted from Figma</h4><p>My first Android build didn't look like my designs. I went screen by screen and fixed spacing, type and colour until it matched.</p></li>
+    <li class="rv"><span class="k">02</span><h4>Ask before adding</h4><p>A whole Workouts tab turned into a setting after one honest conversation. Cutting it made the app clearer.</p></li>
+    <li class="rv"><span class="k">03</span><h4>Name things like people do</h4><p>Katori, roti, "Dish" versus "Ingredient". The words did more for trust than any screen.</p></li>
+  </ol>
 </section>
 
 <section class="wrap">
-  <div class="rv">
+  <div class="handoff rv">
     <div class="eyebrow">Handoff</div>
     <p class="big-quiet">Live is a beginning.</p>
     <p class="lead">Version 1.0 is out on Android, with iPhone built from the same designs. It has a food list I can update without a new release, and source labels on every value.</p>
-  </div>
-  <div class="next3">
-    <div class="rv"><div class="n">01</div><b>Back to users</b><p>Run a proper survey with gym-goers and add what I hear to this page.</p></div>
-    <div class="rv"><div class="n">02</div><b>More dishes</b><p>Grow the home-style list beyond North Indian food.</p></div>
-    <div class="rv"><div class="n">03</div><b>Keep improving Cook</b><p>Learn which dishes people actually cook and rank those higher.</p></div>
+    <ol class="road">
+      <li><span class="dot">01</span><b>Back to users</b><p>Run a proper survey with gym-goers and add what I hear to this page.</p></li>
+      <li><span class="dot">02</span><b>More dishes</b><p>Grow the home-style list beyond North Indian food.</p></li>
+      <li><span class="dot">03</span><b>Keep improving Cook</b><p>Learn which dishes people actually cook and rank those higher.</p></li>
+    </ol>
   </div>
 </section>
 
