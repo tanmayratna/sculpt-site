@@ -90,6 +90,7 @@ section.first{padding-top:var(--in)}
 .part p{color:var(--mute);max-width:560px;margin:20px auto 0;font-size:19px}
 
 /* problem */
+.foodgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 
 /* steps */
@@ -115,6 +116,7 @@ section.first{padding-top:var(--in)}
 .vs li{padding:7px 0;border-top:1px solid rgba(0,0,0,.06)}
 .vs .vis{margin-top:auto;padding-top:26px;display:flex;justify-content:center}
 .vs .vis img{max-width:300px}
+.vs .vis img.dull{max-width:220px;filter:grayscale(.6)}
 
 /* gaps */
 .gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:var(--in)}
@@ -191,7 +193,7 @@ section.first{padding-top:var(--in)}
 /* closing */
 .big-quiet{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--in)}
-.next3 div{border-top:2px solid var(--ink);padding-top:16px}
+.next3 > div{border-top:2px solid var(--ink);padding-top:16px}
 .next3 .n{font-size:13px;color:var(--slate);font-weight:600}
 .next3 b{display:block;font-size:19px;margin:6px 0}
 .next3 p{font-size:15px;color:var(--mute)}
@@ -297,6 +299,17 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   .thanks{padding-bottom:56px}
   .thanks img{width:110px}
   footer{padding:22px 20px;flex-wrap:wrap;gap:6px}
+  .glimpse figure:first-child{display:none}
+  .split > figure{order:2}
+  .foodgrid{grid-template-columns:repeat(4,1fr);gap:6px}
+  .vs .vis img.dull{max-width:46%}
+  .vs .vis img{max-width:100%!important}
+  .flank,.flank[style]{grid-template-columns:1fr 1fr!important;gap:12px 8px}
+  .flank > .comp{grid-column:1/-1;order:2;width:100%}
+  .flank .rows,.flank > .side:has(.hand),.flank > figure{grid-column:1/-1}
+  .flank > .side:has(.hand){order:3}
+  .flank .side img{width:84px}
+  .flank .bhurji{max-width:230px}
 }
 </style>
 </head>
@@ -317,9 +330,9 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
       <a class="inside" href="#start">Inside the project ↓</a>
     </div>
     <div class="stage rv" aria-hidden="true">
-      <img class="obj o1" src="img/o_dal.webp" alt="">
-      <img class="obj o2" src="img/o_roti.webp" alt="">
-      <img class="obj o3" src="img/o_egg.webp" alt="">
+      <img class="obj o1" src="img/f_dal.webp" alt="">
+      <img class="obj o2" src="img/f_roti.webp" alt="">
+      <img class="obj o3" src="img/f_egg.webp" alt="">
       <div class="plate"><img src="img/p_items.webp" alt=""></div>
       <img class="bar" src="img/p_bar.webp" alt="">
       <div class="note hand">tonight's dinner,<br>one plate
@@ -415,8 +428,8 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
       <h2>My dinner isn't a list.<span>It's a plate.</span></h2>
       <p class="lead">A North Indian dinner is three or four things eaten together. Most trackers make you search each one, pick from forty lookalikes and type grams you guessed.</p>
     </div>
-    <div class="rv" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-      <img src="img/o_dal.webp" alt="A katori of dal tadka"><img src="img/o_roti.webp" alt="A stack of rotis"><img src="img/o_egg.webp" alt="Boiled eggs"><img src="img/o_rice.webp" alt="A bowl of rice">
+    <div class="rv foodgrid">
+      <img src="img/f_dal.webp" alt="A katori of dal tadka"><img src="img/f_roti.webp" alt="A stack of rotis"><img src="img/f_egg.webp" alt="Boiled eggs"><img src="img/f_rice.webp" alt="A bowl of rice">
     </div>
   </div>
 </section>
@@ -427,10 +440,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>Logging one dinner<span>in a typical tracker.</span></h2>
   </div>
   <div class="steps">
-    <div class="step rv"><img src="img/o_dal.webp" alt=""><div class="n">01</div><b>Search "dal"</b><p>Forty results. Raw, cooked, restaurant. Which one is mine?</p></div>
-    <div class="step hl rv"><img src="img/o_dal.webp" alt=""><div class="n">02</div><b>Guess the grams</b><p>Nobody weighs a katori. So you type 200 and hope.</p></div>
-    <div class="step rv"><img src="img/o_roti.webp" alt=""><div class="n">03</div><b>Do it again for rotis</b><p>Is one roti 30 g or 40 g? Another guess.</p></div>
-    <div class="step rv"><img src="img/o_egg.webp" alt=""><div class="n">04</div><b>And again for eggs</b><p>Three searches for one dinner.</p></div>
+    <div class="step rv"><img src="img/f_dal.webp" alt=""><div class="n">01</div><b>Search "dal"</b><p>Forty results. Raw, cooked, restaurant. Which one is mine?</p></div>
+    <div class="step hl rv"><img src="img/f_dal.webp" alt=""><div class="n">02</div><b>Guess the grams</b><p>Nobody weighs a katori. So you type 200 and hope.</p></div>
+    <div class="step rv"><img src="img/f_roti.webp" alt=""><div class="n">03</div><b>Do it again for rotis</b><p>Is one roti 30 g or 40 g? Another guess.</p></div>
+    <div class="step rv"><img src="img/f_egg.webp" alt=""><div class="n">04</div><b>And again for eggs</b><p>Three searches for one dinner.</p></div>
     <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Stop logging</b><p>By the end of the week it feels like homework.</p></div>
   </div>
   <p class="punch rv">People don't quit because of the counting.<br>They quit because of the <span class="u">guessing</span>.</p>
@@ -451,7 +464,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
         <li>One item at a time</li>
         <li>No idea where a number came from</li>
       </ul>
-      <div class="vis"><img src="img/o_rice.webp" alt="" style="max-width:220px;filter:grayscale(.6)"></div>
+      <div class="vis"><img class="dull" src="img/f_rice.webp" alt=""></div>
     </div>
     <div class="us rv">
       <h4>Sculpt</h4>
@@ -473,10 +486,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>The questions I wanted<span>the app to answer.</span></h2>
   </div>
   <div class="gaps">
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_dal.webp" alt=""></div><div class="n">01</div><b>Which dal is the one I ate?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_roti.webp" alt=""></div><div class="n">02</div><b>How much is "two rotis"?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_egg.webp" alt=""></div><div class="n">03</div><b>Can I log the whole plate at once?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_rice.webp" alt=""></div><div class="n">04</div><b>Can I trust this number?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_dal.webp" alt=""></div><div class="n">01</div><b>Which dal is the one I ate?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_roti.webp" alt=""></div><div class="n">02</div><b>How much is "two rotis"?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_egg.webp" alt=""></div><div class="n">03</div><b>Can I log the whole plate at once?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_rice.webp" alt=""></div><div class="n">04</div><b>Can I trust this number?</b></div>
   </div>
 </section>
 
@@ -512,11 +525,11 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 <div class="wrap">
   <div class="flank">
     <div class="side rv">
-      <figure class="ln r"><img src="img/o_dal.webp" alt=""><figcaption>1 katori<br>= 150 g</figcaption></figure>
+      <figure class="ln r"><img src="img/f_dal.webp" alt=""><figcaption>1 katori<br>= 150 g</figcaption></figure>
     </div>
     <div class="comp rv"><img src="img/p_porthead.webp" alt="Portion, Household or Grams" style="width:480px"><img src="img/p_chips.webp" alt="Katori, Bowl, Cup, Tbsp" style="width:480px"><img src="img/p_qty.webp" alt="1 and a half katori equals 225 g" style="width:480px"></div>
     <div class="side rv">
-      <figure class="ln l"><img src="img/o_rice.webp" alt=""><figcaption>switch to<br>grams anytime</figcaption></figure>
+      <figure class="ln l"><img src="img/f_rice.webp" alt=""><figcaption>switch to<br>grams anytime</figcaption></figure>
     </div>
   </div>
 </div>
@@ -539,9 +552,9 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 <div class="wrap">
   <div class="flank" style="align-items:stretch">
     <div class="side rows rv">
-      <figure class="ln r"><img src="img/o_dal.webp" alt=""></figure>
-      <figure class="ln r"><img src="img/o_egg.webp" alt=""></figure>
-      <figure class="ln r"><img src="img/o_roti.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/f_dal.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/f_egg.webp" alt=""></figure>
+      <figure class="ln r"><img src="img/f_roti.webp" alt=""></figure>
     </div>
     <div class="comp rv"><img src="img/p_items.webp" alt="Dal tadka 1 and a half katori, boiled egg 2 eggs, roti 2 rotis, each with plus and minus" style="width:480px"></div>
     <div class="side rv" style="justify-content:center"><p class="hand">change any item<br>right here</p></div>
@@ -601,10 +614,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>Deciding dinner<span>at 8 pm.</span></h2>
   </div>
   <div class="steps">
-    <div class="step rv"><img src="img/o_onion.webp" alt=""><div class="n">01</div><b>Open the fridge</b><p>Onion, tomatoes, paneer. That's it.</p></div>
-    <div class="step rv"><img src="img/o_paneer.webp" alt=""><div class="n">02</div><b>Search a recipe</b><p>"Paneer recipe" on YouTube. Ten minutes of scrolling.</p></div>
-    <div class="step rv"><img src="img/o_tomato.webp" alt=""><div class="n">03</div><b>It needs cream</b><p>You don't have cream. Back to scrolling.</p></div>
-    <div class="step hl rv"><img src="img/o_soya.webp" alt=""><div class="n">04</div><b>Cook anyway, guess the macros</b><p>Was that 20 g protein or 40? No way to tell.</p></div>
+    <div class="step rv"><img src="img/f_onion.webp" alt=""><div class="n">01</div><b>Open the fridge</b><p>Onion, tomatoes, paneer. That's it.</p></div>
+    <div class="step rv"><img src="img/f_paneer.webp" alt=""><div class="n">02</div><b>Search a recipe</b><p>"Paneer recipe" on YouTube. Ten minutes of scrolling.</p></div>
+    <div class="step rv"><img src="img/f_tomato.webp" alt=""><div class="n">03</div><b>It needs cream</b><p>You don't have cream. Back to scrolling.</p></div>
+    <div class="step hl rv"><img src="img/f_soya.webp" alt=""><div class="n">04</div><b>Cook anyway, guess the macros</b><p>Was that 20 g protein or 40? No way to tell.</p></div>
     <div class="step rv"><div class="glyph">?</div><div class="n">05</div><b>Skip logging</b><p>A homemade dish is the hardest thing to log.</p></div>
   </div>
   <p class="punch rv">The recipe was never the hard part.<br>Knowing if it <span class="u">fits my day</span> was.</p>
@@ -616,10 +629,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
     <h2>What Cook had<span>to answer.</span></h2>
   </div>
   <div class="gaps">
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_onion.webp" alt=""></div><div class="n">01</div><b>What can I make with this?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_paneer.webp" alt=""></div><div class="n">02</div><b>Will it get me to my protein?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_tomato.webp" alt=""></div><div class="n">03</div><b>Do I need anything I don't have?</b></div>
-    <div class="gap rv"><div class="plate-bg"><img src="img/o_soya.webp" alt=""></div><div class="n">04</div><b>How much of it should I eat?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_onion.webp" alt=""></div><div class="n">01</div><b>What can I make with this?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_paneer.webp" alt=""></div><div class="n">02</div><b>Will it get me to my protein?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_tomato.webp" alt=""></div><div class="n">03</div><b>Do I need anything I don't have?</b></div>
+    <div class="gap rv"><div class="plate-bg"><img src="img/f_soya.webp" alt=""></div><div class="n">04</div><b>How much of it should I eat?</b></div>
   </div>
 </section>
 
@@ -641,7 +654,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </div>
 <div class="wrap">
   <div class="voice rv">
-    <img class="o" src="img/o_onion.webp" alt="Onion"><img class="o" src="img/o_tomato.webp" alt="Tomatoes"><img class="o" src="img/o_paneer.webp" alt="Paneer"><img class="o" src="img/o_soya.webp" alt="Soya chunks">
+    <img class="o" src="img/f_onion.webp" alt="Onion"><img class="o" src="img/f_tomato.webp" alt="Tomatoes"><img class="o" src="img/f_paneer.webp" alt="Paneer"><img class="o" src="img/f_soya.webp" alt="Soya chunks">
     <div class="arrow">→</div>
     <div class="comp" style="margin:0"><img src="img/c_quote.webp" alt="Onion, two tomatoes, paneer and some soya chunks" style="width:460px"><img src="img/c_heard.webp" alt="Chips: Onion, Tomato, Paneer, Soya chunks" style="width:460px"></div>
   </div>
@@ -665,7 +678,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </div>
 <div class="wrap">
   <div class="flank" style="grid-template-columns:minmax(0,340px) minmax(0,480px)">
-    <figure class="rv"><img src="img/o_bhurji.webp" alt="Paneer bhurji in an iron kadai"></figure>
+    <figure class="rv bhurji"><img src="img/f_bhurji.webp" alt="Paneer bhurji in an iron kadai"></figure>
     <div class="comp rv"><img src="img/c_besttext.webp" alt="Paneer bhurji, ready to cook, 15 min, serves 2. 2 katoris fits your 520 kcal: 410 kcal, closes 26 of your 28 g protein" style="width:480px"></div>
   </div>
 </div>
