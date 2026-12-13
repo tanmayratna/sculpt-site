@@ -10,12 +10,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
 <style>
 :root{
+  --sec:160px; --in:56px; --dec:120px;
   --bg:#f8f6f1; --ink:#111; --slate:#8a8f98; --mute:#5d6168; --line:#e6e2d9;
   --card:#fff; --green:#108a5a; --blue:#4a5fe0; --soft:#efece4;
   --hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
 body{background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%;height:auto}
 a{color:inherit}
@@ -38,7 +41,14 @@ h3{font-size:clamp(28px,3.4vw,40px);line-height:1.1;letter-spacing:-.025em;font-
 p.lead{font-size:20px;color:var(--mute);max-width:560px;margin-top:22px}
 .hand{font-family:var(--hand);font-size:27px;line-height:1.1;color:#3b3b3b}
 .u{background:linear-gradient(transparent 62%,#cfe9dc 62%)}
-section{padding:120px 0}
+/* spacing scale: one gap between sections, one inside them */
+section.wrap,section.decs{padding-top:var(--sec)}
+section.near{padding-top:90px}
+section.first{padding-top:var(--in)}
+.eyebrow:before{content:"";display:inline-block;width:22px;height:2px;background:var(--green);vertical-align:middle;margin:-2px 10px 0 0}
+.dec .eyebrow:before{display:none}
+.dec .eyebrow{color:var(--green)}
+.intro{text-align:center}
 .label-ill{font-size:12px;color:var(--slate);margin-top:10px;letter-spacing:.04em}
 
 /* hero */
@@ -55,8 +65,8 @@ section{padding:120px 0}
 .stage .o1{left:-10px;top:10px}
 .stage .o2{right:-20px;top:-10px;width:200px}
 .stage .o3{right:0;bottom:30px;width:170px}
-.stage .note{position:absolute;left:0;bottom:40px;transform:rotate(-6deg)}
-.stage .note svg{display:block;margin:6px 0 0 60px}
+.stage .note{position:absolute;left:30%;top:-34px;transform:rotate(-5deg);text-align:center}
+.stage .note svg{display:block;margin:2px auto 0;transform:rotate(58deg)}
 .meta{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;border-top:1px solid var(--line);margin-top:70px;padding-top:28px}
 .meta div{font-size:15px}
 .meta small{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:6px}
@@ -66,13 +76,15 @@ section{padding:120px 0}
 /* glimpse */
 .glimpse{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:start}
 .glimpse .g2{margin-top:120px}
+.glimpse+.hand{margin-top:56px}
 .gcard{background:#fff;border-radius:28px;padding:22px;box-shadow:0 30px 60px -36px rgba(40,30,10,.35)}
 .gcard img+img{margin-top:14px}
 .cap{margin-top:16px;font-size:15px;color:var(--mute)}
 .cap b{color:var(--ink);font-weight:600;margin-right:6px}
 
 /* part divider */
-.part{padding:140px 0 40px;text-align:center}
+.part{position:relative;margin-top:var(--sec);padding:110px 32px;text-align:center}
+.part:before{content:"";position:absolute;top:0;bottom:0;left:calc(50% - 50vw);right:calc(50% - 50vw);background:var(--soft);z-index:-1}
 .part .num{font-family:var(--hand);font-size:34px;color:var(--green)}
 .part h2{margin-top:10px}
 .part p{color:var(--mute);max-width:560px;margin:20px auto 0;font-size:19px}
@@ -81,7 +93,7 @@ section{padding:120px 0}
 .split{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
 
 /* steps */
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:60px}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:var(--in)}
 .step{background:transparent;border-radius:22px;padding:18px 16px 22px;position:relative}
 .step img{width:120px;height:120px;object-fit:contain;margin:0 auto 14px;filter:grayscale(1) sepia(.25) contrast(.95) brightness(1.02)}
 .step .n{font-size:13px;color:var(--slate);font-weight:600}
@@ -90,10 +102,10 @@ section{padding:120px 0}
 .step.hl{background:#fff;box-shadow:0 20px 40px -26px rgba(40,30,10,.35)}
 .step.hl img{filter:none}
 .step .glyph{width:120px;height:120px;margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:#bdb8ad}
-.punch{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-top:70px;line-height:1.25}
+.punch{font-size:clamp(26px,3vw,36px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-top:var(--in);line-height:1.25}
 
 /* vs */
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:56px}
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:var(--in)}
 .vs > div{border-radius:28px;padding:36px;min-height:420px;display:flex;flex-direction:column}
 .vs .them{background:var(--soft)}
 .vs .us{background:#fff;box-shadow:0 30px 60px -36px rgba(40,30,10,.3)}
@@ -105,7 +117,7 @@ section{padding:120px 0}
 .vs .vis img{max-width:300px}
 
 /* gaps */
-.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:56px}
+.gaps{display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:var(--in)}
 .gap{text-align:center}
 .gap .plate-bg{background:#fff;border-radius:50%;aspect-ratio:1;display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 10px #f3f0e9,0 18px 40px -28px rgba(40,30,10,.4)}
 .gap .plate-bg img{width:78%}
@@ -113,7 +125,7 @@ section{padding:120px 0}
 .gap b{display:block;font-size:18px;line-height:1.3;margin-top:2px}
 
 /* direction */
-.direction{background:#fff;border-radius:32px;padding:56px;margin-top:56px}
+.direction{background:#fff;border-radius:32px;padding:56px}
 .tl{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:40px;position:relative}
 .tl:before{content:"";position:absolute;left:12px;right:12px;top:11px;border-top:2px dashed #cfcac0}
 .tl div{position:relative;padding-top:40px}
@@ -123,7 +135,8 @@ section{padding:120px 0}
 .tl p{font-size:15px;color:var(--mute);margin-top:4px}
 
 /* decisions */
-.dec{padding:110px 0 0;text-align:center}
+.dec{padding:var(--dec) 0 0;text-align:center}
+.dec.first{padding-top:var(--in)}
 .dec .eyebrow{margin-bottom:14px}
 .dec .text{font-size:18px;color:var(--mute);max-width:560px;margin:20px auto 0}
 .dec .text b{color:var(--ink);font-weight:600}
@@ -152,7 +165,7 @@ section{padding:120px 0}
 .rows img{width:120px!important}
 
 /* tests */
-.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:56px}
+.cards3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--in)}
 .tcard{background:#fff;border-radius:26px;padding:30px;box-shadow:0 30px 60px -40px rgba(40,30,10,.35)}
 .tcard .n{font-size:13px;color:var(--slate);font-weight:600}
 .tcard .q{font-size:20px;font-weight:700;letter-spacing:-.01em;margin:10px 0 14px;line-height:1.3}
@@ -160,7 +173,7 @@ section{padding:120px 0}
 .tcard p{font-size:15.5px;color:var(--mute)}
 
 /* personas */
-.personas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px}
+.personas{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:var(--in)}
 .persona{background:#fff;border-radius:26px;padding:32px;display:grid;grid-template-columns:96px 1fr;gap:22px;align-items:start}
 .persona .tag{display:inline-block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--slate);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin-bottom:10px}
 .persona .av{width:96px;height:96px;border-radius:50%;background:var(--soft);display:flex;align-items:center;justify-content:center;overflow:hidden}
@@ -172,17 +185,17 @@ section{padding:120px 0}
 
 /* voice row */
 .voice{display:grid;grid-template-columns:repeat(4,96px) 40px minmax(0,460px);gap:14px;align-items:center;justify-content:center;margin-top:48px}
-.voice img.o{width:96px}
+.voice img.o{width:96px;max-width:100%}
 .voice .arrow{font-size:30px;color:var(--slate);text-align:center}
 
 /* closing */
 .big-quiet{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
-.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:48px}
+.next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--in)}
 .next3 div{border-top:2px solid var(--ink);padding-top:16px}
 .next3 .n{font-size:13px;color:var(--slate);font-weight:600}
 .next3 b{display:block;font-size:19px;margin:6px 0}
 .next3 p{font-size:15px;color:var(--mute)}
-.thanks{text-align:center;padding:160px 0 80px}
+.thanks{text-align:center;padding:var(--sec) 20px 80px}
 .thanks img{width:150px;margin:0 auto 20px}
 footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margin:0 auto;display:flex;justify-content:space-between;font-size:14px;color:var(--slate)}
 
@@ -192,25 +205,98 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}}
 
 @media (max-width:900px){
+  :root{--sec:120px;--in:44px;--dec:96px}
   .hero-grid,.split,.glimpse,.vs,.personas{grid-template-columns:1fr}
+  .split{gap:36px}
+  .glimpse{gap:40px}
   .glimpse .g2{margin-top:0}
-  .stage{height:460px}
-  .stage .plate{width:300px}.stage .bar{width:280px}
-  .stage .obj{width:120px}.stage .o2{width:130px}.stage .o3{width:110px}
   .meta{grid-template-columns:1fr 1fr}
-  .steps{grid-template-columns:1fr 1fr}
-  .gaps{grid-template-columns:1fr 1fr}
+  .steps,.gaps{grid-template-columns:1fr 1fr}
   .tl,.cards3,.next3{grid-template-columns:1fr}
   .tl:before{display:none}
-  .flank{grid-template-columns:1fr}
+  .flank,.flank[style]{grid-template-columns:1fr!important;justify-items:center}
   .flank .side{flex-direction:row;justify-content:center}
   .flank .side img{width:90px}
+  .flank figure{max-width:300px}
   .ln:after{display:none}
-  .rows{display:flex}
-  .voice{grid-template-columns:repeat(4,1fr)}
+  .rows{display:flex;gap:10px}
+  .rows img{width:84px!important}
+  .voice{grid-template-columns:repeat(4,minmax(0,80px));gap:10px}
   .voice .arrow,.voice .comp{grid-column:1/-1}
-  .direction{padding:32px}
-  section{padding:80px 0}
+  .voice .arrow{transform:rotate(90deg)}
+  .direction{padding:36px}
+}
+@media (max-width:600px){
+  :root{--sec:88px;--in:32px;--dec:72px}
+  body{font-size:16px}
+  .wrap,.narrow{padding:0 20px}
+  nav{padding:18px 20px;font-size:14px}
+  nav .links a{margin-left:16px}
+  h1{font-size:clamp(60px,19vw,84px)}
+  h2{font-size:clamp(28px,8vw,34px)}
+  h3{font-size:clamp(24px,7vw,28px)}
+  p.lead{font-size:17px;margin-top:16px}
+  .eyebrow{font-size:12px;margin-bottom:12px}
+  .hand{font-size:24px}
+  /* hero collage scaled to the screen */
+  .hero{padding:24px 20px 0}
+  .hero .sub{font-size:18px;margin-top:18px}
+  .inside{margin-top:24px}
+  .stage{height:auto;aspect-ratio:1/1.08;margin-top:24px}
+  .stage .plate{width:76%;border-radius:20px}
+  .stage .bar{width:72%;top:80%}
+  .stage .obj{width:26%}
+  .stage .o1{left:-2%;top:0}
+  .stage .o2{right:-2%;top:-2%;width:28%}
+  .stage .o3{right:0;bottom:2%;width:24%}
+  .stage .note{display:none}
+  .meta{margin-top:36px;gap:18px;padding-top:22px}
+  .meta div{font-size:14px}
+  section.near{padding-top:56px}
+  .gcard{padding:14px;border-radius:22px}
+  .cap{font-size:14px}
+  .glimpse+.hand{margin-top:36px}
+  .persona{grid-template-columns:56px 1fr;gap:14px;padding:22px;border-radius:22px}
+  .persona .av{width:56px;height:56px}
+  .persona .av img{width:50px}
+  .persona b{font-size:18px}
+  .persona .want{font-size:21px}
+  .part{padding:64px 20px}
+  .part .num{font-size:28px}
+  .part p{font-size:16px}
+  /* steps as a compact list: picture left, words right */
+  .steps{grid-template-columns:1fr;gap:10px}
+  .step{display:grid;grid-template-columns:64px 1fr;column-gap:14px;align-items:center;padding:12px 14px;border-radius:18px}
+  .step img,.step .glyph{width:64px;height:64px;margin:0;grid-row:1 / span 3;font-size:30px}
+  .step b{font-size:16px;margin:0}
+  .step p{font-size:14px}
+  .punch{font-size:22px}
+  .vs{gap:16px}
+  .vs > div{padding:24px;min-height:0;border-radius:22px}
+  .vs .big{font-size:22px}
+  .vs .vis img{max-width:70%!important}
+  .gaps{gap:16px}
+  .gap .n{font-size:24px;margin-top:10px}
+  .gap b{font-size:15px}
+  .direction{padding:26px 22px;border-radius:24px}
+  .tl{gap:18px;margin-top:24px}
+  .tl div{padding:0 0 0 38px}
+  .tl div:before{top:2px;width:20px;height:20px}
+  .tl b{font-size:16px}
+  .dec .text{font-size:16px}
+  .comp{padding:14px;border-radius:20px;margin-top:28px}
+  .comp img+img{margin-top:12px}
+  .flank{margin-top:28px;gap:18px}
+  .flank .side figcaption{font-size:20px}
+  .callout{font-size:14px;max-width:100%}
+  .voice{margin-top:28px}
+  .tcard{padding:22px;border-radius:22px}
+  .tcard .q{font-size:18px}
+  .big-quiet{font-size:clamp(34px,10vw,44px)}
+  .next3{gap:22px}
+  .thanks{padding-bottom:56px}
+  .thanks img{width:110px}
+  footer{padding:22px 20px;flex-wrap:wrap;gap:6px}
 }
 </style>
 </head>
@@ -250,7 +336,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </header>
 
 <!-- GLIMPSE -->
-<section class="wrap" style="padding-top:80px">
+<section class="wrap near">
   <div class="glimpse">
     <figure class="rv">
       <div class="gcard"><img src="img/p_items.webp" alt="A plate with dal tadka, two boiled eggs and two rotis, each with a stepper"><img src="img/p_bar.webp" alt="3 items, 650 kcal, 32 g protein, Dinner"></div>
@@ -280,7 +366,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </section>
 
 <!-- PERSONAS -->
-<section class="wrap" style="padding-top:0">
+<section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">Who I designed for</div>
     <h2>Gym-goers who eat at home<span>or at the PG mess.</span></h2>
@@ -322,7 +408,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   <p class="rv">Logging a meal should take as long as eating it. And the numbers should come from somewhere real.</p>
 </div>
 
-<section class="wrap">
+<section class="wrap first">
   <div class="split">
     <div class="rv">
       <div class="eyebrow">The problem</div>
@@ -335,7 +421,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </section>
 
-<section class="wrap" style="padding-top:0">
+<section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">How it goes today</div>
     <h2>Logging one dinner<span>in a typical tracker.</span></h2>
@@ -350,7 +436,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   <p class="punch rv">People don't quit because of the counting.<br>They quit because of the <span class="u">guessing</span>.</p>
 </section>
 
-<section class="wrap" style="padding-top:20px">
+<section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">What's out there</div>
     <h2>Other apps count in grams.<span>I count the way we serve.</span></h2>
@@ -394,7 +480,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </section>
 
-<section class="wrap" style="padding-top:0">
+<section class="wrap">
   <div class="direction rv">
     <div class="eyebrow">Design direction</div>
     <h3>Four rules I kept coming back to.</h3>
@@ -408,8 +494,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
 </section>
 
 <!-- Part 1 decisions -->
+<section class="decs">
+<div class="narrow intro rv"><div class="eyebrow">The decisions</div><h2>Five decisions<span>that shaped the plate.</span></h2></div>
 <div class="narrow">
-  <div class="dec">
+  <div class="dec first">
     <div class="eyebrow rv">01 · Search</div>
     <h3 class="rv">Find the dal you ate,<span>not forty cousins of it.</span></h3>
     <div class="comp rv" style="max-width:380px"><img src="img/p_list.webp" alt="Search results for dal, each with a Dish tag, protein, katori size and calories" style="width:320px"></div>
@@ -473,6 +561,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </div>
 
+</section>
 <section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">Early testers</div>
@@ -492,7 +581,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   <p class="rv">Logging tells you what you ate. Most students I lift with had a different problem: deciding what to eat at all.</p>
 </div>
 
-<section class="wrap">
+<section class="wrap first">
   <div class="split">
     <figure class="rv">
       <img src="img/il_fridge.webp" alt="Illustration of a student at an open fridge holding onion, tomatoes and paneer, unsure what to cook">
@@ -506,7 +595,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </section>
 
-<section class="wrap" style="padding-top:0">
+<section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">How it goes today</div>
     <h2>Deciding dinner<span>at 8 pm.</span></h2>
@@ -521,7 +610,7 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   <p class="punch rv">The recipe was never the hard part.<br>Knowing if it <span class="u">fits my day</span> was.</p>
 </section>
 
-<section class="wrap" style="padding-top:20px">
+<section class="wrap">
   <div class="rv" style="text-align:center">
     <div class="eyebrow">Four gaps</div>
     <h2>What Cook had<span>to answer.</span></h2>
@@ -534,8 +623,10 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </section>
 
+<section class="decs">
+<div class="narrow intro rv"><div class="eyebrow">The decisions</div><h2>Seven decisions<span>that shaped Cook.</span></h2></div>
 <div class="narrow">
-  <div class="dec">
+  <div class="dec first">
     <div class="eyebrow rv">01 · When it shows up</div>
     <h3 class="rv">A nudge at dinner time,<span>not a banner all day.</span></h3>
     <div class="comp flat rv"><img src="img/c_nudge.webp" alt="What's for dinner? 3 dishes fit tonight" style="width:320px"></div>
@@ -604,8 +695,9 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   </div>
 </div>
 
+</section>
 <!-- LEARNINGS -->
-<section class="wrap" style="padding-top:150px">
+<section class="wrap">
   <div class="rv">
     <div class="eyebrow">What building it taught me</div>
     <h2>Designing it was half.<span>Shipping it was the other half.</span></h2>
