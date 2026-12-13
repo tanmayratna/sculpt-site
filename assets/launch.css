@@ -101,7 +101,7 @@ section { position: relative; }
 .recipe { padding: 140px 0; overflow: hidden; }
 .recipe .grid { display: grid; grid-template-columns: auto 1fr; gap: 80px; align-items: center; }
 .recipe .art { position: relative; }
-.recipe .art .mascot { position: absolute; width: 170px; left: -110px; bottom: 40px; animation: bob 5s ease-in-out infinite; }
+.recipe .art .mascot { position: absolute; z-index: 3; width: 170px; left: -125px; bottom: 40px; animation: bob 5s ease-in-out infinite; }
 .recipe .lede { margin-top: 20px; }
 .chips { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 28px; }
 .chips span { background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 700; font-size: 15px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
@@ -128,7 +128,7 @@ section { position: relative; }
 .tile .glyph path, .tile .glyph circle { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .diets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .diets span { border: 1px solid #d2d2d7; border-radius: 999px; padding: 6px 12px; font-size: 14px; font-weight: 700; }
-.tile .mascot { width: 150px; position: absolute; right: 18px; bottom: 10px; animation: bob 4s ease-in-out infinite; }
+.tile .mascot { z-index: 3; width: 150px; position: absolute; right: 18px; bottom: 10px; animation: bob 4s ease-in-out infinite; }
 
 /* Marquee of all screens */
 .wall { padding: 140px 0; overflow: hidden; }
@@ -195,7 +195,7 @@ footer a { color: #424245; }
   .chap .inline { display: block; margin-top: 36px; width: 260px; }
   .story .steps { padding-bottom: 0; }
   .recipe .art { margin: 0 auto; }
-  .recipe .art .mascot { width: 120px; left: -60px; }
+  .recipe .art .mascot { width: 120px; left: -48px; }
   .tiles { grid-template-columns: 1fr; }
   .t-wide, .t-third { grid-column: auto; }
   .tile { padding: 28px; }
