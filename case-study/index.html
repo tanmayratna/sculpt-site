@@ -271,22 +271,7 @@ img[src*="img/h_"]{filter:drop-shadow(0 14px 16px rgba(70,45,15,.18))}
 
 /* closing */
 /* lessons */
-.lessons{list-style:none;margin-top:var(--in);border-bottom:1px solid var(--line)}
-.lessons li{display:grid;grid-template-columns:140px 1fr 1.2fr;gap:32px;align-items:start;padding:38px 0;border-top:1px solid var(--line)}
-.lessons .k{font-size:64px;font-weight:800;letter-spacing:-.05em;line-height:.9;color:transparent;-webkit-text-stroke:1.5px var(--green)}
-.lessons h4{font-size:26px;line-height:1.2;letter-spacing:-.02em;font-weight:700}
-.lessons p{font-size:17px;color:var(--mute);line-height:1.55;padding-top:4px}
 /* handoff */
-.handoff{background:#e8f3ed;border-radius:36px;padding:72px 64px;position:relative;overflow:hidden}
-.handoff .eyebrow{color:var(--green)}
-.handoff .lead{max-width:620px}
-.road{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:56px;position:relative}
-.road:before{content:"";position:absolute;left:24px;right:24px;top:23px;border-top:2px dashed #9fcdb4}
-.road li{position:relative}
-.road .dot{width:48px;height:48px;border-radius:50%;background:#fff;color:var(--green);font-weight:800;font-size:15px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #e8f3ed,0 10px 20px -12px rgba(16,138,90,.5);position:relative}
-.road li:first-child .dot{background:var(--green);color:#fff}
-.road b{display:block;font-size:20px;margin:20px 0 6px;letter-spacing:-.01em}
-.road p{font-size:15.5px;color:var(--mute);max-width:300px}
 .big-quiet{font-size:clamp(40px,6vw,76px);font-weight:800;letter-spacing:-.04em;line-height:1}
 .next3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:var(--in)}
 .next3 > div{border-top:2px solid var(--ink);padding-top:16px}
@@ -318,10 +303,6 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   .facts{grid-template-columns:1fr 1fr}
   .facts > div:nth-child(3){border-left:0}
   .facts > div:nth-child(n+3){border-top:1px solid var(--line)}
-  .lessons li{grid-template-columns:90px 1fr;gap:10px 24px}
-  .lessons li p{grid-column:2}
-  .lessons .k{font-size:48px}
-  .handoff{padding:56px 40px}
   .split{gap:36px}
   .glimpse{gap:40px}
   .glimpse .g2{margin-top:0}
@@ -368,19 +349,6 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   .facts > div{padding:20px 22px;border-left:0!important}
   .facts > div+div{border-top:1px solid var(--line)}
   .facts .v{font-size:18px}
-  .lessons li{grid-template-columns:1fr;gap:8px;padding:28px 0}
-  .lessons li p{grid-column:1}
-  .lessons .k{font-size:40px}
-  .lessons h4{font-size:21px}
-  .lessons p{font-size:15.5px}
-  .handoff{padding:40px 22px;border-radius:26px}
-  .road{grid-template-columns:1fr;gap:26px;margin-top:36px}
-  .road:before{display:none}
-  .road li:not(:last-child):after{content:"";position:absolute;left:23px;top:56px;bottom:-24px;border-left:2px dashed #9fcdb4}
-  .road li{display:grid;grid-template-columns:48px 1fr;column-gap:16px}
-  .road li .dot{grid-row:1/span 2}
-  .road b{margin:2px 0 4px;font-size:18px}
-  .road p{font-size:15px}
   section.near{padding-top:56px}
   .gcard{padding:14px;border-radius:22px}
   .cap{font-size:14px}
@@ -462,7 +430,6 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
 .eyebrow,.step .n,.tcard .n,.vs h4,.next3 .n,.tcard .chg,.persona .tag{font-size:12px;letter-spacing:.12em}
 .persona .who{font-size:14px}
 .punch{font-size:clamp(24px,2.6vw,32px);line-height:1.3}
-.lessons .k{font-size:52px}
 @media (max-width:900px){
   .facts{grid-template-columns:1fr 1fr;row-gap:24px;column-gap:24px}
 }
@@ -481,8 +448,37 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
   .gap b{font-size:15px}
   .vs .big{font-size:19px}
   .punch{font-size:20px}
-  .lessons .k{font-size:34px}
 }
+
+/* learnings + handoff in the portfolio home's pattern: white hairline cards, handwritten green numbers */
+.lessons{list-style:none;margin-top:var(--in);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.lessons li{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 28px 30px}
+.lessons .k{position:relative;display:inline-block;font:600 30px/1 var(--hand);color:var(--green);padding:6px 11px 4px;rotate:-3deg}
+.lessons .k svg{position:absolute;left:-4px;top:-3px;width:calc(100% + 8px);height:calc(100% + 6px);overflow:visible}
+.lessons .k path{fill:none;stroke:var(--green);stroke-width:1.7;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset .9s cubic-bezier(.22,1,.36,1) .3s}
+.lessons li.in .k path{stroke-dashoffset:0}
+.lessons h4{margin-top:20px}
+.lessons p{margin-top:8px}
+.handoff{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(28px,4.4vw,56px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start}
+.handoff .eyebrow{color:var(--green)}
+.handoff .big-quiet{font-size:clamp(34px,4.2vw,50px);font-weight:700;letter-spacing:-.03em;line-height:1.1}
+.handoff .lead{margin-top:18px}
+.road{list-style:none;border-top:1px solid var(--line)}
+.road li{display:grid;grid-template-columns:52px minmax(0,1fr);column-gap:10px;padding:22px 0;border-bottom:1px solid var(--line)}
+.road .dot{grid-row:1/span 2;font:600 28px/1 var(--hand);color:var(--green);rotate:-4deg}
+.road b{display:block;margin:0 0 4px}
+@media (max-width:900px){.lessons{grid-template-columns:1fr;gap:14px}.handoff{grid-template-columns:1fr}}
+@media (max-width:600px){
+  .lessons li{padding:20px 22px 24px;border-radius:20px}
+  .lessons .k{font-size:26px}
+  .lessons h4{margin-top:14px}
+  .handoff{padding:28px 22px 12px;border-radius:20px;gap:20px}
+  .handoff .big-quiet{font-size:27px;line-height:1.12}
+  .road li{grid-template-columns:44px minmax(0,1fr);padding:18px 0}
+  .road li:last-child{border-bottom:0}
+  .road .dot{font-size:25px}
+}
+@media (prefers-reduced-motion:reduce){.lessons .k path{transition:none;stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -890,17 +886,19 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
     <h2>Designing it was half.<span>Shipping it was the other half.</span></h2>
   </div>
   <ol class="lessons">
-    <li class="rv"><span class="k">01</span><h4>The build drifted from Figma</h4><p>My first Android build didn't look like my designs. I went screen by screen and fixed spacing, type and colour until it matched.</p></li>
-    <li class="rv"><span class="k">02</span><h4>Ask before adding</h4><p>A whole Workouts tab turned into a setting after one honest conversation. Cutting it made the app clearer.</p></li>
-    <li class="rv"><span class="k">03</span><h4>Name things like people do</h4><p>Katori, roti, "Dish" versus "Ingredient". The words did more for trust than any screen.</p></li>
+    <li class="rv"><span class="k">01<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C32 2 72 1 89 8C99 13 99 29 84 35C63 41 29 40 12 33C1 28 2 14 15 8C21 5 29 3 37 3"/></svg></span><h4>The build drifted from Figma</h4><p>My first Android build didn't look like my designs. I went screen by screen and fixed spacing, type and colour until it matched.</p></li>
+    <li class="rv"><span class="k">02<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C32 2 72 1 89 8C99 13 99 29 84 35C63 41 29 40 12 33C1 28 2 14 15 8C21 5 29 3 37 3"/></svg></span><h4>Ask before adding</h4><p>A whole Workouts tab turned into a setting after one honest conversation. Cutting it made the app clearer.</p></li>
+    <li class="rv"><span class="k">03<svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M14 8C32 2 72 1 89 8C99 13 99 29 84 35C63 41 29 40 12 33C1 28 2 14 15 8C21 5 29 3 37 3"/></svg></span><h4>Name things like people do</h4><p>Katori, roti, "Dish" versus "Ingredient". The words did more for trust than any screen.</p></li>
   </ol>
 </section>
 
 <section class="wrap">
   <div class="handoff rv">
+    <div>
     <div class="eyebrow">Handoff</div>
     <p class="big-quiet">Live is a beginning.</p>
     <p class="lead">Version 1.0 is out on Android, with iPhone built from the same designs. It has a food list I can update without a new release, and source labels on every value.</p>
+    </div>
     <ol class="road">
       <li><span class="dot">01</span><b>Back to users</b><p>Run a proper survey with gym-goers and add what I hear to this page.</p></li>
       <li><span class="dot">02</span><b>More dishes</b><p>Grow the home-style list beyond North Indian food.</p></li>
