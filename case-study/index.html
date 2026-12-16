@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sculpt · Case study · Tanmay Ratna</title>
 <meta name="description" content="How I designed Sculpt, a calorie and protein tracker for Indian food. Two features: logging a whole plate, and cooking from what's in your kitchen.">
+<link rel="icon" href="https://tanmayratna.github.io/logo/favicon.svg?v=105" type="image/svg+xml">
+<link rel="icon" href="https://tanmayratna.github.io/logo/favicon-64.png?v=105" type="image/png" sizes="64x64">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
@@ -103,12 +105,11 @@ img[src*="img/h_"]{filter:drop-shadow(0 14px 16px rgba(70,45,15,.18))}
 /* hero */
 .hero{padding:40px 0 0;position:relative}
 .hero-top{text-align:center}
-.chip{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);background:#fff;border:1px solid var(--line);border-radius:999px;padding:8px 16px}
-.chip i{width:8px;height:8px;border-radius:50%;background:var(--green)}
+/* handwritten label above the title, in the app's green */
+.chip{display:inline-block;font:600 clamp(26px,2.4vw,32px)/1 var(--hand);color:var(--green);rotate:-3deg}
 .hero h1{margin-top:26px}
 .hero .sub{font-size:22px;line-height:1.45;color:var(--mute);margin:24px auto 0;max-width:640px}
 .hero .sub b{color:var(--ink);font-weight:600}
-.inside{display:inline-block;margin-top:30px;font-weight:600;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px}
 .table{position:relative;height:640px;max-width:1160px;margin:30px auto 0}
 .thali{position:absolute;left:50%;top:50%;width:580px;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
  background:radial-gradient(circle at 50% 50%,#f1efe9 0 60%,#e4e1d9 60.5% 63%,#efede6 63.5% 100%);
@@ -345,10 +346,9 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   .hand{font-size:24px}
   /* hero scaled to the screen */
   .hero{padding:20px 20px 0}
-  .chip{font-size:11px;padding:7px 13px}
+  .chip{font-size:25px}
   .hero h1{margin-top:18px}
   .hero .sub{font-size:17px;margin-top:16px}
-  .inside{margin-top:22px}
   .table{aspect-ratio:1/1;margin-top:18px}
   .thali{width:92%}
   .table .plate{width:70%;border-radius:18px}
@@ -491,10 +491,9 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
 <!-- HERO -->
 <header class="hero">
   <div class="hero-top wrap rv">
-    <div class="chip"><i></i>Case study · Android &amp; iPhone</div>
+    <div class="chip">Case study</div>
     <h1>Sculpt<span class="dot">.</span></h1>
     <p class="sub">A calorie and protein tracker that counts in <b>katoris and rotis</b>. I designed it and built it for the way North Indians actually eat.</p>
-    <a class="inside" href="#start">Inside the project ↓</a>
   </div>
   <div class="table rv" aria-hidden="true">
     <div class="thali"></div>
