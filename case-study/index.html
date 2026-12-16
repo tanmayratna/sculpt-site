@@ -69,13 +69,13 @@ a{color:inherit}
 }
 [id]{scroll-margin-top:90px}
 /* way back to the portfolio home, landing on the work: just under the header */
-.backrow{max-width:1160px;margin:0 auto;padding:96px 32px 0}
+.backrow{padding:88px clamp(16px,3vw,32px) 0}
 .back{display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
 .back svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
 .back:hover{box-shadow:0 8px 18px -12px rgba(40,30,10,.45)}
 .back:hover svg{transform:translateX(-3px)}
 .back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-@media (max-width:600px){.backrow{padding:88px 20px 0}}
+@media (max-width:600px){.backrow{padding-top:84px}}
 
 /* type */
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:18px}
