@@ -25,19 +25,57 @@ a{color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:0 32px}
 .narrow{max-width:760px;margin:0 auto;padding:0 32px}
 
-/* nav */
-nav{display:flex;justify-content:space-between;align-items:center;padding:28px 32px;max-width:1160px;margin:0 auto;font-size:15px}
-nav a{text-decoration:none}
-nav .me{font-weight:600}
-nav .links a{margin-left:28px;color:var(--mute)}
-/* way back to the portfolio home, landing on the work */
-nav .back{display:inline-flex;align-items:center;gap:7px;margin-right:18px;padding:8px 15px 8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);transition:transform .2s ease,box-shadow .2s ease}
-nav .back svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
-nav .back:hover{box-shadow:0 8px 18px -12px rgba(40,30,10,.45)}
-nav .back:hover svg{transform:translateX(-3px)}
-nav .back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
-nav .links{margin-left:auto}
-nav .br{display:none}
+/* header: the same one as the portfolio home. Flat at the top, a glass dock once you scroll */
+.top{--h-ink:#16161a;--h-grey:#6b6b72;--h-eo:cubic-bezier(0.23,1,0.32,1);--h-eio:cubic-bezier(0.77,0,0.175,1);position:fixed;inset:0 0 auto 0;z-index:40;display:flex;justify-content:center;padding:16px clamp(16px,3vw,32px);pointer-events:none}
+.top::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:rgba(20,24,40,.07);transform-origin:50% 50%;transition:transform .55s var(--h-eo),opacity .4s var(--h-eo);pointer-events:none}
+.top.docked::after{transform:scaleX(.3);opacity:0}
+.top .bar{position:relative;z-index:0;display:flex;justify-content:space-between;align-items:center;gap:18px;width:100%;min-height:46px;padding:0;border-radius:999px;pointer-events:none;transition:width .55s var(--h-eo),padding .55s var(--h-eo)}
+.lgdefs{position:absolute;width:0;height:0;overflow:hidden}
+.top .bar>.gl{position:absolute;inset:0;border-radius:inherit;z-index:-2;pointer-events:none;opacity:0;-webkit-backdrop-filter:blur(20px) saturate(1.9) brightness(1.05);backdrop-filter:blur(20px) saturate(1.9) brightness(1.05);transition:opacity .25s var(--h-eo)}
+.top.docked .bar>.gl{opacity:1;transition:opacity .4s var(--h-eo) .22s}
+.top .bar>.lz{display:none}
+.top .bar.lens>.gl{-webkit-backdrop-filter:none;backdrop-filter:none}
+.top .bar.lens>.lz{display:block;-webkit-backdrop-filter:url(#lg) saturate(1.7) brightness(1.04);backdrop-filter:url(#lg) saturate(1.7) brightness(1.04)}
+.top .bar.lens::before{background:linear-gradient(180deg,rgba(255,255,255,.5),rgba(255,255,255,.38))}
+.top .bar::before,.top .bar::after{content:"";position:absolute;inset:0;border-radius:inherit;z-index:-1;opacity:0;pointer-events:none;transition:opacity .4s var(--h-eo)}
+.top .bar::before{background:linear-gradient(180deg,rgba(255,255,255,.8),rgba(255,255,255,.62));box-shadow:inset 0 1px 0 rgba(255,255,255,.98),inset 0 -1px 1px rgba(255,255,255,.6),inset 0 0 0 1px rgba(255,255,255,.65),inset 0 -10px 18px -14px rgba(255,255,255,.95),inset 0 10px 16px -14px rgba(255,255,255,.9),0 0 0 1px rgba(20,24,40,.07),0 14px 34px -16px rgba(20,24,40,.38),0 2px 6px -3px rgba(20,24,40,.12)}
+.top .bar::after{background:radial-gradient(120% 140% at 18% -30%,rgba(255,255,255,.32),rgba(255,255,255,0) 52%),linear-gradient(105deg,rgba(255,255,255,0) 38%,rgba(255,255,255,.12) 50%,rgba(255,255,255,0) 62%)}
+.top .bar>*{pointer-events:auto}
+.top.docked .bar{width:var(--dw,100%);padding:6px 6px 6px 14px}
+.top.docked .bar::before,.top.docked .bar::after{opacity:1}
+.top .logo{display:flex;align-items:center;text-decoration:none;min-height:40px}
+.top .logo .sig{display:block;height:44px;width:auto;transition:height .55s var(--h-eo)}
+.top.docked .logo .sig{height:36px}
+.top .lw-wrap{display:inline-block;max-width:140px;overflow:hidden;transition:max-width .55s var(--h-eo),opacity .3s ease}
+.top.docked .lw-wrap{max-width:0;opacity:0}
+.top .logo .lt{display:block;height:34px;width:auto;max-width:0;opacity:0;transition:max-width .55s var(--h-eo),opacity .3s ease}
+.top.docked .logo .lt{max-width:40px;opacity:1}
+.top .bar.measure{position:absolute;visibility:hidden;width:max-content!important;transition:none!important}
+.top .bar.measure *{transition:none!important}
+.top .nav{display:flex;gap:2px}
+.top .nav a{position:relative;text-decoration:none;font:500 14px/1 Inter,system-ui,sans-serif;color:var(--h-grey);padding:10px 14px;border-radius:999px;transition:color 200ms var(--h-eo)}
+.top .nav a.on{color:var(--h-ink)}
+.top .nav .sc{position:absolute;left:10%;width:80%;bottom:1px;height:7px;overflow:visible;pointer-events:none}
+.top .nav .sc path{fill:none;stroke:var(--blue);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1 1.2;stroke-dashoffset:1.01;opacity:0;transition:stroke-dashoffset .3s var(--h-eio),opacity .3s ease}
+.top .nav a.on .sc path{stroke-dashoffset:0;opacity:1;transition:stroke-dashoffset .55s var(--h-eo) 80ms,opacity .15s ease 80ms}
+@media (hover:hover) and (pointer:fine){.top .nav a:hover{color:var(--h-ink)}.top .nav a:not(.on):hover .sc path{stroke-dashoffset:0;opacity:.35;transition:stroke-dashoffset .45s var(--h-eo),opacity .2s ease}}
+@media (max-width:900px){
+  .top .nav{max-width:0;overflow:hidden;opacity:0;transition:max-width .55s var(--h-eo),opacity .3s ease}
+  .top .nav a{padding:9px 9px;font-size:13.5px}
+  .top.docked .nav{max-width:240px;opacity:1}
+  .top .bar{gap:8px}
+  .top .logo .sig{height:40px}
+  .top .logo .lt{height:30px}
+}
+[id]{scroll-margin-top:90px}
+/* way back to the portfolio home, landing on the work: just under the header */
+.backrow{max-width:1160px;margin:0 auto;padding:96px 32px 0}
+.back{display:inline-flex;align-items:center;gap:7px;padding:8px 15px 8px 11px;border-radius:999px;background:#fff;border:1px solid var(--line);font-weight:600;font-size:14px;color:var(--ink);text-decoration:none;transition:transform .2s ease,box-shadow .2s ease}
+.back svg{width:16px;height:16px;flex:none;transition:transform .2s ease}
+.back:hover{box-shadow:0 8px 18px -12px rgba(40,30,10,.45)}
+.back:hover svg{transform:translateX(-3px)}
+.back:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media (max-width:600px){.backrow{padding:88px 20px 0}}
 
 /* type */
 .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--slate);font-weight:600;margin-bottom:18px}
@@ -299,10 +337,6 @@ footer{border-top:1px solid var(--line);padding:30px 32px;max-width:1160px;margi
   :root{--sec:88px;--in:32px;--dec:72px}
   body{font-size:16px}
   .wrap,.narrow{padding:0 20px}
-  nav{padding:18px 20px;font-size:14px}
-  nav .links a{margin-left:16px}
-  nav{flex-wrap:wrap}
-  nav .br{display:block;flex-basis:100%;height:12px}
   h1{font-size:clamp(60px,19vw,84px)}
   h2{font-size:clamp(28px,8vw,34px)}
   h3{font-size:clamp(24px,7vw,28px)}
@@ -447,11 +481,12 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
 </head>
 <body>
 
-<nav>
-  <a class="back" href="https://tanmayratna.github.io/#work"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to portfolio</a><i class="br" aria-hidden="true"></i>
-  <a class="me" href="https://tanmayratna.github.io/sculpt-site/">Tanmay Ratna</a>
-  <div class="links"><a href="#part1">Plate logging</a><a href="#part2">Cook</a></div>
-</nav>
+<svg class="lgdefs" width="0" height="0" aria-hidden="true" focusable="false"><filter id="lg" filterUnits="userSpaceOnUse" primitiveUnits="userSpaceOnUse" color-interpolation-filters="sRGB" x="0" y="0" width="320" height="52"><feImage id="lgmap" x="0" y="0" width="320" height="52" preserveAspectRatio="none" result="m"/><feImage id="lgedge" x="0" y="0" width="320" height="52" preserveAspectRatio="none" result="e"/><feGaussianBlur in="SourceGraphic" stdDeviation="7" edgeMode="duplicate" result="b"/><feDisplacementMap in="SourceGraphic" in2="m" scale="72" xChannelSelector="R" yChannelSelector="G" result="r"/><feComposite in="r" in2="e" operator="in" result="re"/><feMerge><feMergeNode in="b"/><feMergeNode in="re"/></feMerge></filter></svg>
+<div class="top"><div class="bar"><span class="gl" aria-hidden="true"></span><span class="gl lz" aria-hidden="true"></span>
+  <a class="logo" href="https://tanmayratna.github.io/" aria-label="Tanmay, portfolio home"><img class="lt" src="https://tanmayratna.github.io/logo/t-heart.svg?v=105" alt="" width="76" height="76"><span class="lw-wrap"><img class="sig" src="https://tanmayratna.github.io/logo/signature.svg?v=105" alt="" width="329" height="111"></span></a>
+  <nav class="nav" aria-label="Sections"><a href="#part1" data-nav="part1">Plate logging<svg class="sc" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5.2C9 2.6 15 6.8 23 4.6C31 2.4 37 6.4 45 4.2C50 2.9 54 3.3 58 4.6"/></svg></a><a href="#part2" data-nav="part2">Cook<svg class="sc" viewBox="0 0 60 8" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M2 5.2C9 2.6 15 6.8 23 4.6C31 2.4 37 6.4 45 4.2C50 2.9 54 3.3 58 4.6"/></svg></a></nav>
+</div></div>
+<div class="backrow"><a class="back" href="https://tanmayratna.github.io/#work"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M13 8H3.5M7.5 3.5 3 8l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to portfolio</a></div>
 
 <!-- HERO -->
 <header class="hero">
@@ -880,6 +915,47 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
 <script>
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+// header: flat at the top, a glass dock once you scroll (same as the portfolio home)
+(() => {
+  const top = document.querySelector('.top'), bar = top && top.querySelector('.bar'); if (!bar) return;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const lens = matchMedia('(min-width:1000px) and (hover:hover) and (pointer:fine)').matches && !!(navigator.userAgentData && navigator.userAgentData.brands && navigator.userAgentData.brands.some(b => /Chromium/.test(b.brand))) && !reduce && CSS.supports('backdrop-filter', 'url(#lg)');
+  const lensMap = (W, H) => {
+    if (!W || !H) return;
+    const R = H / 2, bz = Math.min(24, H * .46), band = Math.min(17, H * .33);
+    const paint = (fn) => {
+      const cv = document.createElement('canvas'); cv.width = W; cv.height = H; const g = cv.getContext('2d'); const im = g.createImageData(W, H), d = im.data;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+        const cx = Math.min(Math.max(x + .5, R), W - R), vx = x + .5 - cx, vy = y + .5 - R, dist = Math.hypot(vx, vy) || 1, inside = R - dist;
+        let k = 0, a = 0; if (inside > 0 && inside < bz) { k = 1 - inside / bz; k = k * k * (3 - 2 * k); }
+        if (inside > 0 && inside < band) { a = 1 - inside / band; a = a * a * (3 - 2 * a); }
+        fn(d, (y * W + x) * 4, vx / dist, vy / dist, k, a);
+      }
+      g.putImageData(im, 0, 0); return cv.toDataURL();
+    };
+    const map = paint((d, i, ux, uy, k) => { d[i] = 128 - ux * k * 127; d[i + 1] = 128 - uy * k * 127; d[i + 2] = 128; d[i + 3] = 255; });
+    const edge = paint((d, i, ux, uy, k, a) => { d[i] = d[i + 1] = d[i + 2] = 255; d[i + 3] = Math.round(Math.min(1, a * 1.4) * 255); });
+    const f = document.getElementById('lg'), fi = document.getElementById('lgmap'), fe = document.getElementById('lgedge');
+    [f, fi, fe].forEach(n => { n.setAttribute('width', W); n.setAttribute('height', H); });
+    fi.setAttribute('href', map); fe.setAttribute('href', edge); bar.classList.add('lens');
+  };
+  const measure = () => { const c = bar.cloneNode(true); c.classList.add('measure'); c.style.width = ''; const t = document.createElement('div'); t.className = 'top docked'; t.style.cssText = 'position:absolute;visibility:hidden;pointer-events:none'; t.appendChild(c); document.body.appendChild(t); const r = c.getBoundingClientRect(), w = r.width; t.remove(); bar.style.setProperty('--dw', Math.ceil(w) + 'px'); if (lens) lensMap(Math.ceil(w), Math.round(r.height)); };
+  measure(); addEventListener('resize', measure); if (document.fonts) document.fonts.ready.then(measure);
+  [...bar.querySelectorAll('img')].forEach(im => { if (!im.complete) im.addEventListener('load', measure, {once:true}); });
+  let docked = false;
+  const navs = [...bar.querySelectorAll('[data-nav]')], secs = navs.map(a => document.getElementById(a.dataset.nav));
+  let ticking = false;
+  const check = () => {
+    ticking = false;
+    const y = scrollY; const want = docked ? y > 24 : y > 60; if (want !== docked) { docked = want; top.classList.toggle('docked', docked); }
+    const mid = innerHeight * .5; let on = '';
+    secs.forEach((el, i) => { if (el && el.getBoundingClientRect().top < mid) on = navs[i].dataset.nav; });
+    const end = document.querySelector('footer'); if (end && end.getBoundingClientRect().top < mid) on = '';
+    navs.forEach(a => a.classList.toggle('on', a.dataset.nav === on));
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(check); } }, {passive:true}); check();
+})();
 </script>
 </body>
 </html>
