@@ -69,6 +69,12 @@ a{color:inherit}
   .top .logo .sig{height:40px}
   .top .logo .lt{height:30px}
 }
+/* buttons: the same pill as the portfolio home */
+.pill{display:inline-flex;align-items:center;gap:8px;height:46px;padding:0 22px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;font:500 15.5px/1 Inter,system-ui,sans-serif;color:#16161a;background:linear-gradient(180deg,#fff 0%,#f7f7f8 100%);box-shadow:0 10px 22px -10px rgba(20,20,30,.22),0 0 0 1px #dcdce3,inset 0 1px 0 #fff;transition:transform 160ms cubic-bezier(0.23,1,0.32,1),box-shadow 200ms cubic-bezier(0.23,1,0.32,1)}
+.pill:active{transform:scale(.97)}
+.pill.dark{background:linear-gradient(180deg,#2a2a2f,#151518);color:#fff;box-shadow:0 10px 24px -10px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.12)}
+.pill svg{width:16px;height:16px;flex:none}
+@media (hover:hover) and (pointer:fine){.pill.dark:hover{box-shadow:0 14px 28px -10px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.12)}}
 [id]{scroll-margin-top:90px}
 /* way back to the portfolio home, landing on the work: just under the header */
 .backrow{padding:88px clamp(16px,3vw,32px) 0}
@@ -906,7 +912,7 @@ p.lead,.dec .text,.part p{font-size:19px;line-height:1.65;color:#3f4248;max-widt
 <div class="thanks rv">
   <img src="img/phulka-wave.webp" alt="Phulka, Sculpt's mascot, waving">
   <p class="big-quiet">Thanks for reading.</p>
-  <p style="margin-top:24px"><a class="inside" href="https://tanmayratna.github.io/sculpt-site/">See Sculpt's site →</a></p>
+  <p style="margin-top:24px"><a class="pill dark" href="https://github.com/tanmayratna/sculpt-site/releases/latest/download/Sculpt.apk" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="m7 10 5 5 5-5"/><path d="M5 20h14"/></svg>Download Sculpt for Android</a></p>
 </div>
 
 <footer><span>Tanmay Ratna</span><span>Sculpt case study</span></footer>
